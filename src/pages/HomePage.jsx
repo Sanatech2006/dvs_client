@@ -31,7 +31,7 @@ export default function HomePage() {
       </p>
       <div className="mt-6 flex items-center gap-3 text-sm">
         <span className="font-medium text-slate-700">API Status:</span>
-        <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-800">
+        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-800">
           {apiStatus}
         </span>
       </div>

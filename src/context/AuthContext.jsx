@@ -1,20 +1,68 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { fetchCurrentUser, loginWithCredentials } from '../api/auth';
 import { tokenStorage } from '../utils/storage';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(tokenStorage.getAccessToken()));
+  const [loadingUser, setLoadingUser] = useState(() => Boolean(tokenStorage.getAccessToken()));
 
-  const logout = () => {
+  const logout = useCallback(() => {
     tokenStorage.clear();
     setUser(null);
-    setIsAuthenticated(false);
+  }, []);
+
+  const loadSession = useCallback(async () => {
+    if (!tokenStorage.getAccessToken()) {
+      setUser(null);
+      setLoadingUser(false);
+      return;
+    }
+    setLoadingUser(true);
+    try {
+      const profile = await fetchCurrentUser();
+      setUser(profile);
+    } catch {
+      tokenStorage.clear();
+      setUser(null);
+    } finally {
+      setLoadingUser(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSession();
+  }, [loadSession]);
+
+  useEffect(() => {
+    const handleExpired = () => {
+      setUser(null);
+      setLoadingUser(false);
+    };
+    window.addEventListener('dvs:auth-expired', handleExpired);
+    return () => window.removeEventListener('dvs:auth-expired', handleExpired);
+  }, []);
+
+  const login = async (username, password) => {
+    const data = await loginWithCredentials(username, password);
+    tokenStorage.setTokens({ access: data.access, refresh: data.refresh });
+    setUser(data.user);
+    return data.user;
   };
 
   return (
-    <AuthContext.Provider value={{ user, setUser, isAuthenticated, setIsAuthenticated, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        setUser,
+        isAuthenticated: Boolean(user),
+        loadingUser,
+        login,
+        logout,
+        reloadUser: loadSession,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

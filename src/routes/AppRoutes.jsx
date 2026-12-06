@@ -1,14 +1,146 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import CourseManagementPage from '../features/academics/CourseManagementPage';
+import StudentManagementPage from '../features/academics/StudentManagementPage';
+import StaffManagementPage from '../features/accounts/StaffManagementPage';
+import LoginPage from '../features/auth/LoginPage';
+import DashboardPage from '../features/dashboard/DashboardPage';
+import ReportsPage from '../features/reports/ReportsPage';
+import AssignAnswerScriptsPage from '../features/valuation/AssignAnswerScriptsPage';
+import ExaminerScriptsPage from '../features/valuation/ExaminerScriptsPage';
+import UploadAnswerScriptsPage from '../features/valuation/UploadAnswerScriptsPage';
 import MainLayout from '../layouts/MainLayout';
-import HomePage from '../pages/HomePage';
+
+function FullScreenSpinner() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFB] text-sm font-medium text-slate-600">
+      Loading Digital Valuation System...
+    </div>
+  );
+}
+
+function RequireAuth({ children, allowedRoles }) {
+  const { isAuthenticated, loadingUser, user } = useAuth();
+  if (loadingUser) return <FullScreenSpinner />;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+
+  const effectiveRole = user?.is_superuser ? 'ADMIN' : user?.role;
+  if (allowedRoles && !allowedRoles.includes(effectiveRole)) {
+    return (
+      <Navigate
+        to={effectiveRole === 'ADMIN' ? '/dashboard' : '/examiner/scripts'}
+        replace
+      />
+    );
+  }
+  return children;
+}
+
+function RoleHomeRedirect() {
+  const { isAuthenticated, loadingUser, user } = useAuth();
+  if (loadingUser) return <FullScreenSpinner />;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  const isAdmin = user?.role === 'ADMIN' || user?.is_superuser;
+  return <Navigate to={isAdmin ? '/dashboard' : '/examiner/scripts'} replace />;
+}
 
 export default function AppRoutes() {
+  const { isAuthenticated, loadingUser } = useAuth();
+
   return (
     <Routes>
-      <Route element={<MainLayout />}>
-        <Route path="/" element={<HomePage />} />
+      <Route
+        path="/login"
+        element={
+          loadingUser ? (
+            <FullScreenSpinner />
+          ) : isAuthenticated ? (
+            <RoleHomeRedirect />
+          ) : (
+            <LoginPage />
+          )
+        }
+      />
+
+      <Route
+        element={
+          <RequireAuth>
+            <MainLayout />
+          </RequireAuth>
+        }
+      >
+        <Route path="/" element={<RoleHomeRedirect />} />
+
+        {/* Admin Modules */}
+        <Route
+          path="/dashboard"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <DashboardPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/staff"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <StaffManagementPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/students"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <StudentManagementPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/courses"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <CourseManagementPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/upload-scripts"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <UploadAnswerScriptsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/assign-scripts"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <AssignAnswerScriptsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <ReportsPage />
+            </RequireAuth>
+          }
+        />
+
+        {/* Examiner Module */}
+        <Route
+          path="/examiner/scripts"
+          element={
+            <RequireAuth allowedRoles={['EXAMINER', 'ADMIN']}>
+              <ExaminerScriptsPage />
+            </RequireAuth>
+          }
+        />
       </Route>
-      <Route path="*" element={<Navigate to="/" replace />} />
+
+      <Route path="*" element={<RoleHomeRedirect />} />
     </Routes>
   );
 }
