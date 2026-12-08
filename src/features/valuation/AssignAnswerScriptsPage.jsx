@@ -5,6 +5,7 @@ import {
   assignScripts,
   getEligibleForExaminer,
   listAssignmentHistory,
+  openAnswerScriptPdfInNewTab,
   unassignScript,
 } from '../../api/valuation';
 import AlertBanner from '../../components/common/AlertBanner';
@@ -16,7 +17,6 @@ import {
   SearchIcon,
 } from '../../components/common/Icons';
 import PageHeader from '../../components/common/PageHeader';
-import PdfPreviewModal from '../../components/common/PdfPreviewModal';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useToast } from '../../context/ToastContext';
@@ -45,7 +45,6 @@ export default function AssignAnswerScriptsPage() {
 
   const [unassignTarget, setUnassignTarget] = useState(null);
   const [unassigning, setUnassigning] = useState(false);
-  const [pdfScript, setPdfScript] = useState(null);
 
   const [historyRows, setHistoryRows] = useState([]);
   const [historyCount, setHistoryCount] = useState(0);
@@ -284,7 +283,16 @@ export default function AssignAnswerScriptsPage() {
         <div className="inline-flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setPdfScript(r)}
+            onClick={async () => {
+              try {
+                await openAnswerScriptPdfInNewTab(
+                  r.id,
+                  `Answer Script: ${r.register_number} (${r.packet_number})`
+                );
+              } catch (err) {
+                toast.error(extractApiError(err, 'Unable to open answer script PDF in a new tab.'));
+              }
+            }}
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
@@ -707,12 +715,6 @@ export default function AssignAnswerScriptsPage() {
             : ''
         }
         confirmLabel="Unassign Script"
-      />
-
-      <PdfPreviewModal
-        open={Boolean(pdfScript)}
-        onClose={() => setPdfScript(null)}
-        script={pdfScript}
       />
     </div>
   );

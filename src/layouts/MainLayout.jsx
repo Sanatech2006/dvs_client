@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   AcademicCapIcon,
+  ArchiveBoxIcon,
   BookOpenIcon,
   ChartBarIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ClipboardCheckIcon,
+  DocumentDuplicateIcon,
   DocumentTextIcon,
   HomeIcon,
   LogoutIcon,
@@ -18,16 +20,20 @@ import { useAuth } from '../context/AuthContext';
 
 const ADMIN_NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: HomeIcon },
-  { to: '/staff', label: 'Staff Management', icon: UsersIcon },
-  { to: '/students', label: 'Student Management', icon: AcademicCapIcon },
-  { to: '/courses', label: 'Course Management', icon: BookOpenIcon },
-  { to: '/upload-scripts', label: 'Upload Answer Scripts', icon: UploadCloudIcon },
   { to: '/assign-scripts', label: 'Assign Answer Scripts', icon: ClipboardCheckIcon },
+  { to: '/courses', label: 'Course Management', icon: BookOpenIcon },
+  { to: '/question-papers', label: 'Question Paper & Answer Key Management', icon: DocumentTextIcon },
+  { to: '/packets', label: 'Packet Management', icon: ArchiveBoxIcon },
+  { to: '/templates', label: 'Template Management', icon: DocumentDuplicateIcon },
+  { to: '/upload-scripts', label: 'Upload Answer Scripts', icon: UploadCloudIcon },
+  { to: '/staff', label: 'Staff Management', icon: UsersIcon },
   { to: '/reports', label: 'Reports', icon: ChartBarIcon },
+  { to: '/students', label: 'Student Management', icon: AcademicCapIcon },
 ];
 
 const EXAMINER_NAV = [
   { to: '/examiner/scripts', label: 'My Assigned Scripts', icon: DocumentTextIcon },
+  { to: '/examiner/question-papers', label: 'Question Papers & Answer Keys', icon: BookOpenIcon },
 ];
 
 export default function MainLayout() {
@@ -126,7 +132,7 @@ export default function MainLayout() {
                           isActive ? 'text-[#0F766E]' : 'text-slate-400 group-hover:text-slate-700'
                         }`}
                       />
-                      {!isCompact && <span className="truncate">{item.label}</span>}
+                      {!isCompact && <span className="leading-snug">{item.label}</span>}
                     </>
                   )}
                 </NavLink>

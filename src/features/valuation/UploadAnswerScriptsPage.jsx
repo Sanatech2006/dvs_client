@@ -6,6 +6,7 @@ import {
   getPacketDetail,
   listAnswerScripts,
   listPackets,
+  openAnswerScriptPdfInNewTab,
   previewAnswerScripts,
   uploadAnswerScripts,
 } from '../../api/valuation';
@@ -19,7 +20,6 @@ import {
   UploadCloudIcon,
 } from '../../components/common/Icons';
 import PageHeader from '../../components/common/PageHeader';
-import PdfPreviewModal from '../../components/common/PdfPreviewModal';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useToast } from '../../context/ToastContext';
@@ -57,7 +57,6 @@ export default function UploadAnswerScriptsPage() {
   const [selectedScriptIds, setSelectedScriptIds] = useState([]);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
 
-  const [pdfScript, setPdfScript] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -339,7 +338,16 @@ export default function UploadAnswerScriptsPage() {
         <div className="inline-flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setPdfScript(r)}
+            onClick={async () => {
+              try {
+                await openAnswerScriptPdfInNewTab(
+                  r.id,
+                  `Answer Script: ${r.register_number} (${r.packet_number})`
+                );
+              } catch (err) {
+                toast.error(extractApiError(err, 'Unable to open answer script PDF in a new tab.'));
+              }
+            }}
             className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
             <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
@@ -774,12 +782,6 @@ export default function UploadAnswerScriptsPage() {
             : ''
         }
         confirmLabel="Upload Valid Scripts"
-      />
-
-      <PdfPreviewModal
-        open={Boolean(pdfScript)}
-        onClose={() => setPdfScript(null)}
-        script={pdfScript}
       />
 
       <ConfirmModal

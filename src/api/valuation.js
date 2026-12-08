@@ -1,4 +1,4 @@
-import apiClient, { downloadBlobFile } from './client';
+import apiClient, { downloadBlobFile, openPdfInNewTab } from './client';
 
 // Question Templates
 export async function listQuestionTemplates(params = {}) {
@@ -121,6 +121,10 @@ export async function fetchAnswerScriptPdfBlobUrl(id) {
   return window.URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
 }
 
+export async function openAnswerScriptPdfInNewTab(id, title = 'Answer Script PDF') {
+  await openPdfInNewTab(() => fetchAnswerScriptPdfBlobUrl(id), { title });
+}
+
 // Examiner Assignments
 export async function getEligibleForExaminer(staffId, packetId = '') {
   const params = { staff_id: staffId };
@@ -158,4 +162,64 @@ export async function getExaminerScriptDetail(scriptId) {
 export async function submitExaminerMarks(scriptId, payload) {
   const response = await apiClient.post(`/valuation/examiner/scripts/${scriptId}/`, payload);
   return response.data;
+}
+
+// Course Question Papers & Answer Keys
+export async function listCourseMaterials(params = {}) {
+  const response = await apiClient.get('/valuation/course-materials/', { params });
+  return response.data;
+}
+
+export async function uploadCourseMaterial({
+  courseId,
+  questionPaperFile,
+  answerKeyFile,
+  onUploadProgress,
+}) {
+  const formData = new FormData();
+  formData.append('course', courseId);
+  if (questionPaperFile) {
+    formData.append('question_paper', questionPaperFile);
+  }
+  if (answerKeyFile) {
+    formData.append('answer_key', answerKeyFile);
+  }
+  const response = await apiClient.post('/valuation/course-materials/', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    onUploadProgress,
+  });
+  return response.data;
+}
+
+export async function deleteCourseMaterial(materialId) {
+  await apiClient.delete(`/valuation/course-materials/${materialId}/`);
+}
+
+export async function deleteCourseMaterialFile(materialId, docType) {
+  const response = await apiClient.delete(`/valuation/course-materials/${materialId}/files/${docType}/`);
+  return response.data;
+}
+
+export async function listExaminerCourseMaterials(params = {}) {
+  const response = await apiClient.get('/valuation/examiner/course-materials/', { params });
+  return response.data;
+}
+
+export async function fetchCourseMaterialBlobUrl(materialId, docType) {
+  const response = await apiClient.get(`/valuation/course-materials/${materialId}/files/${docType}/`, {
+    responseType: 'blob',
+  });
+  return window.URL.createObjectURL(new Blob([response.data], { type: 'application/pdf' }));
+}
+
+export async function openCourseMaterialPdfInNewTab(materialId, docType, title = 'Course Document PDF') {
+  await openPdfInNewTab(() => fetchCourseMaterialBlobUrl(materialId, docType), { title });
+}
+
+export async function downloadCourseMaterialFile(materialId, docType, defaultFilename) {
+  await downloadBlobFile(
+    `/valuation/course-materials/${materialId}/files/${docType}/`,
+    defaultFilename,
+    { download: '1' }
+  );
 }

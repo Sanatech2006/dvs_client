@@ -73,7 +73,7 @@ export default function SearchableSelect({
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         <div className="flex shrink-0 items-center gap-1">
-          {selectedOption && !disabled && (
+          {selectedOption && String(selectedOption.value) !== '' && !disabled && (
             <span
               role="button"
               tabIndex={-1}

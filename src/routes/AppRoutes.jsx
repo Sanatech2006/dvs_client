@@ -7,7 +7,11 @@ import LoginPage from '../features/auth/LoginPage';
 import DashboardPage from '../features/dashboard/DashboardPage';
 import ReportsPage from '../features/reports/ReportsPage';
 import AssignAnswerScriptsPage from '../features/valuation/AssignAnswerScriptsPage';
+import ExaminerQuestionPapersPage from '../features/valuation/ExaminerQuestionPapersPage';
 import ExaminerScriptsPage from '../features/valuation/ExaminerScriptsPage';
+import PacketManagementPage from '../features/valuation/PacketManagementPage';
+import QuestionPaperManagementPage from '../features/valuation/QuestionPaperManagementPage';
+import TemplateManagementPage from '../features/valuation/TemplateManagementPage';
 import UploadAnswerScriptsPage from '../features/valuation/UploadAnswerScriptsPage';
 import MainLayout from '../layouts/MainLayout';
 
@@ -105,6 +109,30 @@ export default function AppRoutes() {
           }
         />
         <Route
+          path="/question-papers"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <QuestionPaperManagementPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/packets"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <PacketManagementPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/templates"
+          element={
+            <RequireAuth allowedRoles={['ADMIN']}>
+              <TemplateManagementPage />
+            </RequireAuth>
+          }
+        />
+        <Route
           path="/upload-scripts"
           element={
             <RequireAuth allowedRoles={['ADMIN']}>
@@ -135,6 +163,14 @@ export default function AppRoutes() {
           element={
             <RequireAuth allowedRoles={['EXAMINER', 'ADMIN']}>
               <ExaminerScriptsPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/examiner/question-papers"
+          element={
+            <RequireAuth allowedRoles={['EXAMINER', 'ADMIN']}>
+              <ExaminerQuestionPapersPage />
             </RequireAuth>
           }
         />

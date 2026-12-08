@@ -145,7 +145,7 @@ export default function DashboardPage() {
             label="Total Packets"
             value={summary.total_packets}
             subtext={`${summary.total_expected_scripts ?? 0} expected script slots`}
-            to="/courses?tab=packets"
+            to="/packets"
             icon={ChartBarIcon}
             tone="teal"
           />

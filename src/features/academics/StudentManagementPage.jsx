@@ -355,8 +355,8 @@ export default function StudentManagementPage() {
             <>
               Students must belong to an existing Packet Number. Create courses, question templates,
               and packets first under{' '}
-              <Link to="/courses?tab=packets" className="font-semibold underline">
-                Course Management → Packets
+              <Link to="/packets" className="font-semibold underline">
+                Packet Management
               </Link>
               .
             </>

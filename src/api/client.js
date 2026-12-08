@@ -126,6 +126,60 @@ export function extractFieldErrors(error) {
   return fieldMap;
 }
 
+const openedPdfBlobUrls = new Set();
+
+function revokeOpenedPdfBlobUrls() {
+  openedPdfBlobUrls.forEach((url) => window.URL.revokeObjectURL(url));
+  openedPdfBlobUrls.clear();
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeunload', revokeOpenedPdfBlobUrls);
+  window.addEventListener('dvs:auth-expired', revokeOpenedPdfBlobUrls);
+}
+
+export async function openPdfInNewTab(fetchBlobUrl, { title = 'PDF Document' } = {}) {
+  const previewTab = window.open('', '_blank');
+  if (previewTab) {
+    try {
+      previewTab.opener = null;
+      previewTab.document.title = String(title || 'PDF Document');
+      if (previewTab.document.body) {
+        previewTab.document.body.style.fontFamily = 'system-ui, -apple-system, sans-serif';
+        previewTab.document.body.style.padding = '32px';
+        previewTab.document.body.style.color = '#334155';
+        previewTab.document.body.style.fontSize = '14px';
+        previewTab.document.body.textContent = 'Loading PDF document...';
+      }
+    } catch {
+      // Ignore cross-window document restriction if browser enforces it
+    }
+  }
+
+  let blobUrl = '';
+  try {
+    blobUrl = await fetchBlobUrl();
+    openedPdfBlobUrls.add(blobUrl);
+  } catch (err) {
+    if (previewTab && !previewTab.closed) {
+      previewTab.close();
+    }
+    throw err;
+  }
+
+  if (previewTab && !previewTab.closed) {
+    previewTab.location.replace(blobUrl);
+    return;
+  }
+
+  const fallbackTab = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+  if (!fallbackTab) {
+    openedPdfBlobUrls.delete(blobUrl);
+    window.URL.revokeObjectURL(blobUrl);
+    throw new Error('Popup blocked by browser. Please allow popups for this site to view PDFs in a new tab.');
+  }
+}
+
 export async function downloadBlobFile(url, defaultFilename, params = {}) {
   const response = await apiClient.get(url, {
     params,

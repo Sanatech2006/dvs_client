@@ -28,7 +28,7 @@ dvs_client/
    ```bash
    npm install
    ```
-2. Copy `.env.example` to `.env` and adjust `VITE_API_BASE_URL` if needed.
+2. Copy `.env.example` to `.env` and set `VITE_API_BASE_URL`, `VITE_DEV_HOST`, and `VITE_DEV_PORT` for your machine (local defaults use `127.0.0.1:5173` and `http://127.0.0.1:8000/api/v1`; `.env` is git-ignored).
 3. Run the development server:
    ```bash
    npm run dev

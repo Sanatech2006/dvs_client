@@ -5,11 +5,6 @@ import {
   exportReportsPdf,
   fetchReportsOverview,
 } from '../../api/reports';
-import {
-  ExaminerAllocationChart,
-  PacketUploadsChart,
-  ValuationProgressDonut,
-} from '../../components/charts/DvsCharts';
 import AlertBanner from '../../components/common/AlertBanner';
 import DataTable from '../../components/common/DataTable';
 import { DownloadIcon } from '../../components/common/Icons';
@@ -17,23 +12,6 @@ import PageHeader from '../../components/common/PageHeader';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useToast } from '../../context/ToastContext';
-
-function KpiCard({ label, value, hint, accent = 'slate' }) {
-  const accentStyles = {
-    emerald: 'border-emerald-200 bg-emerald-50/50 text-emerald-950',
-    teal: 'border-teal-200 bg-teal-50/50 text-teal-950',
-    amber: 'border-amber-200 bg-amber-50/50 text-amber-950',
-    slate: 'border-[#E5EAE8] bg-white text-slate-900',
-  };
-
-  return (
-    <div className={`rounded-2xl border p-4 shadow-xs ${accentStyles[accent] || accentStyles.slate}`}>
-      <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">{label}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums">{value ?? 0}</p>
-      {hint && <p className="mt-1 text-xs text-slate-500">{hint}</p>}
-    </div>
-  );
-}
 
 export default function ReportsPage() {
   const toast = useToast();
@@ -96,7 +74,6 @@ export default function ReportsPage() {
     }
   };
 
-  const summary = data?.summary || {};
   const filterOptions = data?.filter_options || {};
 
   const packetColumns = [
@@ -202,7 +179,12 @@ export default function ReportsPage() {
     {
       key: 'year_sem',
       label: 'Year / Sem',
-      render: (r) => `Y${r.year} / S${r.semester}`,
+      render: (r) => {
+        const parts = [];
+        if (r.year != null) parts.push(`Y${r.year}`);
+        if (r.semester != null) parts.push(`S${r.semester}`);
+        return parts.length > 0 ? parts.join(' / ') : '-';
+      },
     },
     { key: 'packets_count', label: 'Packets' },
     { key: 'registered_students', label: 'Students' },
@@ -262,8 +244,8 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Reports & Analytics"
-        subtitle="Live database metrics, interactive charts, date filtering, and Excel / PDF report exports."
+        title="Reports"
+        subtitle="Filter live valuation records and export Excel or PDF reports."
         actions={
           <>
             <button
@@ -306,7 +288,10 @@ export default function ReportsPage() {
             searchPlaceholder="Search department..."
             value={filters.department_code}
             onChange={(val) => setFilters({ ...filters, department_code: val })}
-            options={(filterOptions.departments || []).map((d) => ({ value: d, label: d }))}
+            options={[
+              { value: '', label: 'All Departments' },
+              ...(filterOptions.departments || []).map((d) => ({ value: d, label: d })),
+            ]}
           />
           <SearchableSelect
             placeholder="All Courses"
@@ -392,47 +377,6 @@ export default function ReportsPage() {
           >
             Reset Filters
           </button>
-        </div>
-      </div>
-
-      {/* KPI Summary Grid */}
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <KpiCard label="Total Students" value={summary.total_students} />
-        <KpiCard label="Total Staff" value={summary.total_staff} />
-        <KpiCard label="Total Courses" value={summary.total_courses} />
-        <KpiCard label="Total Packets" value={summary.total_packets} />
-        <KpiCard
-          label="Scripts Uploaded"
-          value={summary.total_uploaded_scripts}
-          hint={`of ${summary.total_expected_scripts ?? 0} expected`}
-          accent="emerald"
-        />
-        <KpiCard
-          label="Pending Uploads"
-          value={summary.pending_script_uploads}
-          accent="amber"
-        />
-        <KpiCard label="Assigned Scripts" value={summary.assigned_scripts} accent="teal" />
-        <KpiCard
-          label="Unassigned Scripts"
-          value={summary.unassigned_scripts}
-          hint={`Eval: ${summary.submitted_evaluation ?? 0} submitted / ${summary.in_progress_evaluation ?? 0} in progress`}
-        />
-      </div>
-
-      {/* Interactive Analytics Charts */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="min-w-0 rounded-2xl border border-[#E5EAE8] bg-white p-5 shadow-xs">
-          <h3 className="mb-3 text-sm font-bold text-slate-900">Packet Upload Overview</h3>
-          <PacketUploadsChart packets={data?.packet_status || []} />
-        </div>
-        <div className="min-w-0 rounded-2xl border border-[#E5EAE8] bg-white p-5 shadow-xs">
-          <h3 className="mb-3 text-sm font-bold text-slate-900">Examiner Allocations</h3>
-          <ExaminerAllocationChart examiners={data?.examiner_allocation || []} />
-        </div>
-        <div className="min-w-0 rounded-2xl border border-[#E5EAE8] bg-white p-5 shadow-xs">
-          <h3 className="mb-3 text-sm font-bold text-slate-900">Valuation Progress</h3>
-          <ValuationProgressDonut summary={summary} stacked />
         </div>
       </div>
 
