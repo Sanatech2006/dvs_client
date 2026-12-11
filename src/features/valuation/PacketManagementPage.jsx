@@ -18,6 +18,7 @@ import DataTable from '../../components/common/DataTable';
 import DetailModal from '../../components/common/DetailModal';
 import ExcelBulkModal from '../../components/common/ExcelBulkModal';
 import {
+  ArchiveBoxIcon,
   DownloadIcon,
   EyeIcon,
   PencilIcon,
@@ -225,7 +226,7 @@ export default function PacketManagementPage() {
       key: 'packet_number',
       label: 'Packet Number',
       sortable: true,
-      render: (r) => <span className="font-semibold text-[#0F766E]">{r.packet_number}</span>,
+      render: (r) => <span className="font-semibold text-[#3E38F5]">{r.packet_number}</span>,
     },
     {
       key: 'course_code',
@@ -234,8 +235,8 @@ export default function PacketManagementPage() {
       sortKey: 'course__course_code',
       render: (r) => (
         <div>
-          <p className="font-semibold text-slate-900">{r.course_code}</p>
-          <p className="text-xs text-slate-500">{r.course_title}</p>
+          <p className="font-semibold text-[#12131A]">{r.course_code}</p>
+          <p className="text-xs text-[#646A7B]">{r.course_title}</p>
         </div>
       ),
     },
@@ -252,8 +253,8 @@ export default function PacketManagementPage() {
       label: 'Scripts / Students',
       sortable: true,
       render: (r) => (
-        <span className="text-xs text-slate-700 tabular-nums">
-          <strong>{r.uploaded_count}</strong> / {r.number_of_answer_scripts} uploaded •{' '}
+        <span className="text-xs text-[#4A5060] tabular-nums">
+          <strong className="text-[#12131A]">{r.uploaded_count}</strong> / {r.number_of_answer_scripts} uploaded •{' '}
           {r.registered_students_count} students
         </span>
       ),
@@ -287,23 +288,23 @@ export default function PacketManagementPage() {
                 ],
               })
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
             View
           </button>
           <button
             type="button"
             onClick={() => openEditPacket(r)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <PencilIcon className="h-3.5 w-3.5 text-slate-500" />
+            <PencilIcon className="h-3.5 w-3.5" />
             Edit
           </button>
           <button
             type="button"
             onClick={() => setDeleteConfirm(r)}
-            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 transition hover:bg-rose-100"
+            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
             <TrashIcon className="h-3.5 w-3.5" />
             Delete
@@ -316,6 +317,7 @@ export default function PacketManagementPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={ArchiveBoxIcon}
         title="Packet Management"
         subtitle="Create, edit, view, and bulk-import answer script packets linked to courses and marking templates."
         actions={
@@ -323,23 +325,23 @@ export default function PacketManagementPage() {
             <button
               type="button"
               onClick={downloadPacketTemplate}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium whitespace-nowrap text-slate-700 transition hover:bg-slate-50"
+              className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap"
             >
-              <DownloadIcon className="h-4 w-4 shrink-0 text-[#0F766E]" />
+              <DownloadIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
               Template
             </button>
             <button
               type="button"
               onClick={() => setPacketBulkOpen(true)}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#0F766E] bg-teal-50/70 px-3.5 text-sm font-semibold whitespace-nowrap text-[#0F766E] transition hover:bg-teal-100"
+              className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap"
             >
-              <UploadCloudIcon className="h-4 w-4 shrink-0" />
+              <UploadCloudIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
               Bulk Upload Packets
             </button>
             <button
               type="button"
               onClick={openCreatePacket}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-slate-800"
+              className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap"
             >
               <PlusIcon className="h-4 w-4 shrink-0" />
               Add Packet
@@ -354,11 +356,11 @@ export default function PacketManagementPage() {
           message={
             <>
               Ensure at least one Course (
-              <Link to="/courses" className="font-semibold underline">
+              <Link to="/courses" className="font-semibold text-[#3E38F5] underline hover:text-[#312CD6]">
                 Course Management
               </Link>
               ) and one Question Template (
-              <Link to="/templates" className="font-semibold underline">
+              <Link to="/templates" className="font-semibold text-[#3E38F5] underline hover:text-[#312CD6]">
                 Template Management
               </Link>
               ) exist before creating a Packet.
@@ -376,9 +378,9 @@ export default function PacketManagementPage() {
       )}
 
       {/* Search & Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+      <div className="dvs-card flex flex-col gap-3 rounded-[20px] border border-[#EAECEF] bg-white p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
           <input
             type="text"
             value={packetSearch}
@@ -387,7 +389,7 @@ export default function PacketManagementPage() {
               setPacketSearch(e.target.value);
             }}
             placeholder="Search by Packet Number or Course..."
-            className="h-10 w-full rounded-xl border border-slate-300 pr-3.5 pl-10 text-sm outline-none focus:border-[#0F766E]"
+            className="dvs-input h-10 w-full rounded-xl pr-3.5 pl-10 text-sm"
           />
         </div>
         <SearchableSelect
@@ -410,7 +412,7 @@ export default function PacketManagementPage() {
               setDeptFilter('');
               setPacketsOrdering('');
             }}
-            className="h-10 shrink-0 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="dvs-btn-secondary h-10 shrink-0 rounded-full px-4 text-sm font-medium"
           >
             Reset
           </button>
@@ -451,7 +453,7 @@ export default function PacketManagementPage() {
             <button
               type="button"
               onClick={() => setPacketFormOpen(false)}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               Cancel
             </button>
@@ -459,7 +461,7 @@ export default function PacketManagementPage() {
               type="submit"
               form="packet-form"
               disabled={saving}
-              className="rounded-xl bg-[#182026] px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="dvs-btn-primary rounded-full px-5 py-2 text-sm font-semibold"
             >
               {saving ? 'Saving...' : editingPacket ? 'Save Changes' : 'Create Packet'}
             </button>
@@ -470,8 +472,8 @@ export default function PacketManagementPage() {
           {modalError && <AlertBanner type="error" message={modalError} />}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Packet Number <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Packet Number <span className="text-[#E11D48]">*</span>
             </label>
             <input
               type="text"
@@ -481,16 +483,16 @@ export default function PacketManagementPage() {
                 setFieldErrors((prev) => ({ ...prev, packet_number: '' }));
               }}
               placeholder="e.g. PKT-CS301-01"
-              className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
             />
             {fieldErrors.packet_number && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.packet_number}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.packet_number}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Course <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Course <span className="text-[#E11D48]">*</span>
             </label>
             <SearchableSelect
               placeholder="Select Course..."
@@ -513,13 +515,13 @@ export default function PacketManagementPage() {
               })}
             />
             {fieldErrors.course && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.course}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.course}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Question Template <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Question Template <span className="text-[#E11D48]">*</span>
             </label>
             <SearchableSelect
               placeholder="Select Question Template..."
@@ -536,14 +538,14 @@ export default function PacketManagementPage() {
               }))}
             />
             {fieldErrors.template && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.template}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.template}</p>
             )}
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Number of Answer Scripts <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Number of Answer Scripts <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="number"
@@ -554,20 +556,20 @@ export default function PacketManagementPage() {
                   setPacketForm({ ...packetForm, number_of_answer_scripts: e.target.value });
                   setFieldErrors((prev) => ({ ...prev, number_of_answer_scripts: '' }));
                 }}
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
               {fieldErrors.number_of_answer_scripts && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.number_of_answer_scripts}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.number_of_answer_scripts}</p>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
                 Examination (Optional)
               </label>
               <select
                 value={packetForm.examination}
                 onChange={(e) => setPacketForm({ ...packetForm, examination: e.target.value })}
-                className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               >
                 <option value="">None</option>
                 {exams.map((ex) => (

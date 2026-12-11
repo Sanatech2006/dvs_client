@@ -13,6 +13,7 @@ import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
 import {
   CloseIcon,
+  DocumentTextIcon,
   DownloadIcon,
   EyeIcon,
   SearchIcon,
@@ -76,10 +77,10 @@ function DocumentUploadCard({
   };
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-4">
+    <div className="flex flex-col justify-between rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-4">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-sm font-bold text-slate-900">{title}</h3>
+          <h3 className="text-sm font-bold text-[#12131A]">{title}</h3>
           <StatusBadge
             label={existingDoc ? 'Uploaded' : 'Not Uploaded'}
             tone={existingDoc ? 'emerald' : 'amber'}
@@ -87,13 +88,13 @@ function DocumentUploadCard({
         </div>
 
         {existingDoc ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-3">
+          <div className="rounded-xl border border-[#EAECEF] bg-white p-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
-                <p className="truncate text-xs font-semibold text-slate-900" title={existingDoc.filename}>
+                <p className="truncate text-xs font-semibold text-[#12131A]" title={existingDoc.filename}>
                   {existingDoc.filename}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-[11px] text-[#646A7B]">
                   {formatBytes(existingDoc.file_size_bytes)}
                   {existingDoc.uploaded_at ? ` • ${formatDateTime(existingDoc.uploaded_at)}` : ''}
                   {existingDoc.uploaded_by_username ? ` • by ${existingDoc.uploaded_by_username}` : ''}
@@ -103,33 +104,33 @@ function DocumentUploadCard({
                 <button
                   type="button"
                   onClick={onView}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium"
                 >
-                  <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+                  <EyeIcon className="h-3 w-3 text-[#3E38F5]" />
                   View
                 </button>
                 <button
                   type="button"
                   onClick={onDownload}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium"
                 >
-                  <DownloadIcon className="h-3.5 w-3.5 text-[#0F766E]" />
+                  <DownloadIcon className="h-3 w-3 text-[#3E38F5]" />
                   Download
                 </button>
                 <button
                   type="button"
                   onClick={onDelete}
                   disabled={disabled}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+                  className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium"
                 >
-                  <TrashIcon className="h-3.5 w-3.5" />
+                  <TrashIcon className="h-3 w-3" />
                   Delete
                 </button>
               </div>
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-dashed border-slate-200 bg-white/70 px-3 py-3 text-xs text-slate-500">
+          <div className="rounded-xl border border-dashed border-[#DFE3EE] bg-white px-3 py-3 text-xs text-[#646A7B]">
             No {title.toLowerCase()} PDF uploaded for this course yet.
           </div>
         )}
@@ -148,13 +149,13 @@ function DocumentUploadCard({
           onDrop={handleDrop}
           className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-3 text-center text-xs font-medium transition ${
             disabled
-              ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
+              ? 'cursor-not-allowed border-[#E5E8F0] bg-[#F4F5FA] text-[#9298AA]'
               : dragActive
-              ? 'border-[#0F766E] bg-teal-50/75 text-[#0F766E]'
-              : 'border-slate-300 bg-white text-slate-700 hover:border-[#0F766E] hover:bg-teal-50/30'
+              ? 'border-[#3E38F5] bg-[#EEF2FF] text-[#3E38F5]'
+              : 'border-[#D5DBE9] bg-white text-[#4A5060] hover:border-[#3E38F5] hover:bg-[#F3F5FF] hover:text-[#12131A]'
           }`}
         >
-          <UploadCloudIcon className="h-4 w-4 shrink-0 text-[#0F766E]" />
+          <UploadCloudIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
           <span>
             {existingDoc ? `Replace ${title} (.pdf)` : `Select ${title} (.pdf)`}
           </span>
@@ -172,18 +173,18 @@ function DocumentUploadCard({
         </label>
 
         {stagedFile && (
-          <div className="flex items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-3 py-2 text-xs">
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-[#DCE3FF] bg-[#EEF2FF] px-3 py-2 text-xs">
             <div className="min-w-0">
-              <p className="truncate font-semibold text-[#0F766E]">
+              <p className="truncate font-semibold text-[#12131A]">
                 Ready ({docType === 'question_paper' ? 'QP' : 'Answer Key'}): {stagedFile.name}
               </p>
-              <p className="text-[11px] text-teal-800">{formatBytes(stagedFile.size)}</p>
+              <p className="text-[11px] text-[#3E38F5]">{formatBytes(stagedFile.size)}</p>
             </div>
             <button
               type="button"
               onClick={onClearStaged}
               disabled={disabled}
-              className="rounded-lg p-1 text-teal-700 hover:bg-teal-100"
+              className="rounded-full p-1 text-[#3E38F5] hover:bg-white/70 hover:text-[#12131A]"
               aria-label={`Remove selected ${title}`}
             >
               <CloseIcon className="h-4 w-4" />
@@ -413,34 +414,34 @@ export default function QuestionPaperManagementPage() {
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
           <StatusBadge label="Uploaded" tone="emerald" />
-          <span className="text-[11px] text-slate-500 tabular-nums">
+          <span className="text-[11px] text-[#646A7B] tabular-nums">
             {formatBytes(docMeta.file_size_bytes)}
           </span>
         </div>
-        <p className="max-w-[200px] truncate text-xs font-medium text-slate-800" title={docMeta.filename}>
+        <p className="max-w-[200px] truncate text-xs font-medium text-[#12131A]" title={docMeta.filename}>
           {docMeta.filename}
         </p>
         <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
             onClick={() => openPreview(row, docType)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
           >
-            <EyeIcon className="h-3 w-3 text-slate-500" />
+            <EyeIcon className="h-3 w-3 text-[#3E38F5]" />
             View
           </button>
           <button
             type="button"
             onClick={() => handleDownload(row, docType)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
           >
-            <DownloadIcon className="h-3 w-3 text-[#0F766E]" />
+            <DownloadIcon className="h-3 w-3 text-[#3E38F5]" />
             Download
           </button>
           <button
             type="button"
             onClick={() => setDeleteTarget({ course: row, docType, label })}
-            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2 py-1 text-[11px] font-medium text-rose-700 hover:bg-rose-100"
+            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium"
           >
             <TrashIcon className="h-3 w-3" />
             Delete
@@ -457,9 +458,9 @@ export default function QuestionPaperManagementPage() {
       sortable: true,
       render: (r) => (
         <div>
-          <p className="font-semibold text-slate-900">{r.course_code}</p>
+          <p className="font-semibold text-[#12131A]">{r.course_code}</p>
           {(r.year != null || r.semester != null) && (
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#646A7B]">
               {[r.year != null ? `Year ${r.year}` : null, r.semester != null ? `Sem ${r.semester}` : null]
                 .filter(Boolean)
                 .join(' • ')}
@@ -495,7 +496,7 @@ export default function QuestionPaperManagementPage() {
           <button
             type="button"
             onClick={() => handleManageRow(r)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#182026] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+            className="dvs-btn-primary inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
             <UploadCloudIcon className="h-3.5 w-3.5" />
             {r.upload_status === 'NOT_UPLOADED' ? 'Upload' : 'Manage / Replace'}
@@ -510,7 +511,7 @@ export default function QuestionPaperManagementPage() {
                   label: 'all uploaded files',
                 })
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100"
+              className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium"
             >
               <TrashIcon className="h-3.5 w-3.5" />
               Delete All
@@ -526,6 +527,7 @@ export default function QuestionPaperManagementPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={DocumentTextIcon}
         title="Question Paper & Answer Key Management"
         subtitle="Select a course from Course Management to upload, view, replace, or delete its Question Paper and Answer Key PDFs."
       />
@@ -539,9 +541,9 @@ export default function QuestionPaperManagementPage() {
       )}
 
       {/* Course Selection & Upload / Replace Card */}
-      <div ref={uploadCardRef} className="rounded-2xl border border-[#E5EAE8] bg-white p-6 shadow-xs">
+      <div ref={uploadCardRef} className="dvs-card rounded-[20px] border border-[#EAECEF] bg-white p-6">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <h2 className="text-sm font-bold tracking-wide text-slate-800 uppercase">
+          <h2 className="text-sm font-bold tracking-wide text-[#12131A] uppercase">
             1. Select Course & Manage PDFs
           </h2>
           {selectedBadge && (
@@ -551,8 +553,8 @@ export default function QuestionPaperManagementPage() {
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Course Code <span className="text-rose-600">*</span>
+            <label className="mb-1.5 block text-xs font-semibold text-[#333747]">
+              Course Code <span className="text-[#E11D48]">*</span>
             </label>
             <SearchableSelect
               placeholder="Select Course Code..."
@@ -579,7 +581,7 @@ export default function QuestionPaperManagementPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+            <label className="mb-1.5 block text-xs font-semibold text-[#646A7B]">
               Course Title (Auto-filled)
             </label>
             <input
@@ -587,12 +589,12 @@ export default function QuestionPaperManagementPage() {
               readOnly
               value={selectedCourse?.course_title || ''}
               placeholder="Select a course code"
-              className="h-10 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none"
+              className="h-10 w-full cursor-not-allowed rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-sm text-[#4A5060] outline-none placeholder:text-[#9298AA]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+            <label className="mb-1.5 block text-xs font-semibold text-[#646A7B]">
               Department (Auto-filled)
             </label>
             <input
@@ -600,12 +602,12 @@ export default function QuestionPaperManagementPage() {
               readOnly
               value={selectedCourse?.department_code || ''}
               placeholder="Auto-populated"
-              className="h-10 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-700 outline-none"
+              className="h-10 w-full cursor-not-allowed rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-sm font-semibold text-[#12131A] outline-none placeholder:text-[#9298AA]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+            <label className="mb-1.5 block text-xs font-semibold text-[#646A7B]">
               Year / Semester (Auto-filled)
             </label>
             <input
@@ -622,13 +624,13 @@ export default function QuestionPaperManagementPage() {
                   : ''
               }
               placeholder="Auto-populated"
-              className="h-10 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none"
+              className="h-10 w-full cursor-not-allowed rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-sm text-[#4A5060] outline-none placeholder:text-[#9298AA]"
             />
           </div>
         </div>
 
         {selectedCourse ? (
-          <div className="mt-6 space-y-4 border-t border-slate-100 pt-5">
+          <div className="mt-6 space-y-4 border-t border-[#ECEEF4] pt-5">
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <DocumentUploadCard
                 title="Question Paper"
@@ -674,14 +676,14 @@ export default function QuestionPaperManagementPage() {
             </div>
 
             {uploading && (
-              <div className="space-y-1.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-                <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+              <div className="space-y-1.5 rounded-xl border border-[#EAECEF] bg-[#F7F8FC] p-3.5">
+                <div className="flex items-center justify-between text-xs font-medium text-[#12131A]">
                   <span>Validating and saving PDF document(s)...</span>
-                  <span className="tabular-nums">{uploadPercent}%</span>
+                  <span className="tabular-nums text-[#3E38F5]">{uploadPercent}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6E9F2]">
                   <div
-                    className="h-full rounded-full bg-[#0F766E] transition-all duration-200"
+                    className="h-full rounded-full bg-[#3E38F5] transition-all duration-200"
                     style={{ width: `${uploadPercent}%` }}
                   />
                 </div>
@@ -697,7 +699,7 @@ export default function QuestionPaperManagementPage() {
                     setKeyFile(null);
                   }}
                   disabled={uploading}
-                  className="h-10 rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                  className="dvs-btn-secondary h-10 rounded-full px-4 text-sm font-medium"
                 >
                   Clear Staged Files
                 </button>
@@ -706,7 +708,7 @@ export default function QuestionPaperManagementPage() {
                 type="button"
                 onClick={handleSaveUpload}
                 disabled={uploading || (!qpFile && !keyFile)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-[#182026] px-5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-45"
+                className="dvs-btn-primary inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold"
               >
                 <UploadCloudIcon className="h-4 w-4" />
                 {uploading
@@ -722,17 +724,17 @@ export default function QuestionPaperManagementPage() {
             </div>
           </div>
         ) : (
-          <div className="mt-5 rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500">
-            Select a Course Code above or click <strong>Upload / Manage</strong> on any course row below to manage its Question Paper and Answer Key PDFs.
+          <div className="mt-5 rounded-2xl border border-dashed border-[#DFE3EE] bg-[#F7F8FC] px-4 py-6 text-center text-xs text-[#646A7B]">
+            Select a Course Code above or click <strong className="text-[#12131A]">Upload / Manage</strong> on any course row below to manage its Question Paper and Answer Key PDFs.
           </div>
         )}
       </div>
 
       {/* Multi-Course Overview Filter Bar & Table */}
       <div className="space-y-4">
-        <div className="flex flex-col gap-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+        <div className="dvs-card flex flex-col gap-3 rounded-[20px] border border-[#EAECEF] bg-white p-4 sm:flex-row sm:items-center">
           <div className="relative flex-1">
-            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
             <input
               type="text"
               value={search}
@@ -741,7 +743,7 @@ export default function QuestionPaperManagementPage() {
                 setSearch(e.target.value);
               }}
               placeholder="Search by Course Code, Course Title, or Department..."
-              className="h-10 w-full rounded-xl border border-slate-300 pr-3.5 pl-10 text-sm outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl pr-3.5 pl-10 text-sm"
             />
           </div>
 
@@ -763,7 +765,7 @@ export default function QuestionPaperManagementPage() {
               setPage(1);
               setStatusFilter(e.target.value);
             }}
-            className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#0F766E]"
+            className="dvs-input h-10 rounded-xl px-3 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="COMPLETE">Both Uploaded</option>
@@ -782,7 +784,7 @@ export default function QuestionPaperManagementPage() {
                 setStatusFilter('');
                 setOrdering('');
               }}
-              className="h-10 shrink-0 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              className="dvs-btn-secondary h-10 shrink-0 rounded-full px-4 text-sm font-medium"
             >
               Reset
             </button>

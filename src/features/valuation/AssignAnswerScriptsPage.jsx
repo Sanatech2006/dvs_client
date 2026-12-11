@@ -221,19 +221,19 @@ export default function AssignAnswerScriptsPage() {
     {
       key: 'register_number',
       label: 'Register Number',
-      render: (r) => <span className="font-semibold text-slate-900">{r.register_number}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.register_number}</span>,
     },
     {
       key: 'packet_number',
       label: 'Packet Number',
-      render: (r) => <span className="font-semibold text-[#0F766E]">{r.packet_number}</span>,
+      render: (r) => <span className="font-semibold text-[#3E38F5]">{r.packet_number}</span>,
     },
     {
       key: 'course_code',
       label: 'Course',
       render: (r) => (
         <span>
-          {r.course_code} <span className="text-xs text-slate-500">({r.department_code})</span>
+          {r.course_code} <span className="text-xs text-[#646A7B]">({r.department_code})</span>
         </span>
       ),
     },
@@ -251,7 +251,7 @@ export default function AssignAnswerScriptsPage() {
                 label={`Assigned: ${r.active_assignment?.staff_id}`}
                 tone="emerald"
               />
-              <p className="text-[11px] text-slate-500">{r.active_assignment?.staff_name}</p>
+              <p className="text-[11px] text-[#646A7B]">{r.active_assignment?.staff_name}</p>
             </div>
           );
         }
@@ -293,9 +293,9 @@ export default function AssignAnswerScriptsPage() {
                 toast.error(extractApiError(err, 'Unable to open answer script PDF in a new tab.'));
               }
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
             View PDF
           </button>
           {r.is_assigned && r.evaluation_status !== 'SUBMITTED' && (
@@ -307,7 +307,7 @@ export default function AssignAnswerScriptsPage() {
                   registerNumber: r.register_number,
                 })
               }
-              className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100"
+              className="dvs-btn-warning rounded-full px-3 py-1 text-xs font-medium"
             >
               Unassign
             </button>
@@ -321,7 +321,7 @@ export default function AssignAnswerScriptsPage() {
     {
       key: 'register_number',
       label: 'Register Number',
-      render: (r) => <span className="font-semibold text-slate-900">{r.register_number}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.register_number}</span>,
     },
     { key: 'packet_number', label: 'Packet' },
     { key: 'course_code', label: 'Course' },
@@ -330,10 +330,10 @@ export default function AssignAnswerScriptsPage() {
       label: 'Examiner',
       render: (r) => (
         <div>
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-[#12131A]">
             {r.staff_id} — {r.staff_name}
           </p>
-          <p className="text-xs text-slate-500">{r.department_code}</p>
+          <p className="text-xs text-[#646A7B]">{r.department_code}</p>
         </div>
       ),
     },
@@ -356,9 +356,9 @@ export default function AssignAnswerScriptsPage() {
       key: 'assigned_date',
       label: 'Assigned',
       render: (r) => (
-        <div className="text-xs text-slate-600">
+        <div className="text-xs text-[#4A5060]">
           <p>{r.assigned_date}</p>
-          {r.assigned_by_username && <p>by {r.assigned_by_username}</p>}
+          {r.assigned_by_username && <p className="text-[#646A7B]">by {r.assigned_by_username}</p>}
         </div>
       ),
     },
@@ -377,12 +377,12 @@ export default function AssignAnswerScriptsPage() {
                 registerNumber: r.register_number,
               })
             }
-            className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100"
+            className="dvs-btn-warning rounded-full px-3 py-1 text-xs font-medium"
           >
             Unassign
           </button>
         ) : (
-          <span className="text-xs text-slate-400">—</span>
+          <span className="text-xs text-[#9298AA]">—</span>
         ),
     },
   ];
@@ -393,10 +393,11 @@ export default function AssignAnswerScriptsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={ClipboardCheckIcon}
         title="Assign Answer Scripts"
         subtitle="Select an examiner from Staff Master to view department-matched scripts and allocate whole packets or selected scripts."
         actions={
-          <div className="inline-flex rounded-xl border border-[#E5EAE8] bg-white p-1 shadow-xs">
+          <div className="dvs-card inline-flex rounded-full border border-[#EAECEF] bg-white p-1">
             {[
               { key: 'assign', label: 'Assign Scripts' },
               { key: 'history', label: 'Assignment History' },
@@ -405,10 +406,10 @@ export default function AssignAnswerScriptsPage() {
                 key={t.key}
                 type="button"
                 onClick={() => setViewTab(t.key)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                   viewTab === t.key
-                    ? 'bg-[#0F766E] text-white'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'dvs-btn-primary'
+                    : 'text-[#5E6472] hover:bg-[#F5F6FB] hover:text-[#12131A]'
                 }`}
               >
                 {t.label}
@@ -430,14 +431,14 @@ export default function AssignAnswerScriptsPage() {
       {viewTab === 'assign' ? (
         <>
           {/* Step 1: Examiner Staff ID Filter */}
-          <div className="rounded-2xl border border-[#E5EAE8] bg-white p-6 shadow-xs">
-            <h2 className="text-sm font-bold tracking-wide text-slate-800 uppercase">
+          <div className="dvs-card rounded-[20px] border border-[#EAECEF] bg-white p-6">
+            <h2 className="text-sm font-bold tracking-wide text-[#12131A] uppercase">
               1. Select Examiner (Staff Master)
             </h2>
 
             <div className="mt-4 max-w-2xl">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-                Examiner Staff ID <span className="text-rose-600">*</span>
+              <label className="mb-1.5 block text-xs font-semibold text-[#333747]">
+                Examiner Staff ID <span className="text-[#E11D48]">*</span>
               </label>
               <SearchableSelect
                 placeholder="Search and select Staff ID from Staff Master..."
@@ -454,20 +455,20 @@ export default function AssignAnswerScriptsPage() {
             </div>
 
             {examinerInfo && (
-              <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-teal-200 bg-teal-50/50 p-4 sm:grid-cols-3">
+              <div className="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-[#DCE3FF] bg-[#F3F5FF] p-4 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs font-medium text-teal-800">Staff ID</p>
-                  <p className="mt-0.5 text-sm font-bold text-slate-900">{examinerInfo.staff_id}</p>
+                  <p className="text-xs font-medium text-[#3E38F5]">Staff ID</p>
+                  <p className="mt-0.5 text-sm font-bold text-[#12131A]">{examinerInfo.staff_id}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-teal-800">Examiner Name</p>
-                  <p className="mt-0.5 text-sm font-bold text-slate-900">{examinerInfo.staff_name}</p>
+                  <p className="text-xs font-medium text-[#3E38F5]">Examiner Name</p>
+                  <p className="mt-0.5 text-sm font-bold text-[#12131A]">{examinerInfo.staff_name}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-teal-800">Department Scope</p>
+                  <p className="text-xs font-medium text-[#3E38F5]">Department Scope</p>
                   <div className="mt-1 flex items-center gap-2">
                     <StatusBadge label={examinerInfo.department_code} tone="emerald" />
-                    <span className="text-xs text-teal-900">
+                    <span className="text-xs text-[#4A5060]">
                       Only {examinerInfo.department_code} scripts shown
                     </span>
                   </div>
@@ -478,18 +479,18 @@ export default function AssignAnswerScriptsPage() {
 
           {/* Step 2: Assignment Mode & Eligible Department Scripts */}
           {examinerInfo && (
-            <div className="space-y-5 rounded-2xl border border-[#E5EAE8] bg-white p-6 shadow-xs">
-              <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
+            <div className="dvs-card space-y-5 rounded-[20px] border border-[#EAECEF] bg-white p-6">
+              <div className="flex flex-col justify-between gap-4 border-b border-[#ECEEF4] pb-4 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-[#12131A]">
                     2. Choose Assignment Mode & Packet
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#646A7B]">
                     Assign an entire packet or divide specific scripts among multiple examiners.
                   </p>
                 </div>
 
-                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+                <div className="inline-flex rounded-full border border-[#EAECEF] bg-[#F4F5FA] p-1">
                   {[
                     { key: 'PACKET', label: 'Option A: Assign Entire Packet' },
                     { key: 'SELECTED', label: 'Option B: Assign Selected Scripts' },
@@ -501,10 +502,10 @@ export default function AssignAnswerScriptsPage() {
                         setAssignOption(opt.key);
                         setSelectedScriptIds([]);
                       }}
-                      className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                      className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                         assignOption === opt.key
-                          ? 'bg-[#0F766E] text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'dvs-btn-primary'
+                          : 'text-[#5E6472] hover:text-[#12131A]'
                       }`}
                     >
                       {opt.label}
@@ -515,9 +516,9 @@ export default function AssignAnswerScriptsPage() {
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333747]">
                     Packet ({examinerInfo.department_code} Department){' '}
-                    <span className="text-rose-600">*</span>
+                    <span className="text-[#E11D48]">*</span>
                   </label>
                   <SearchableSelect
                     placeholder={
@@ -538,7 +539,7 @@ export default function AssignAnswerScriptsPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-xs font-semibold text-[#333747]">
                     Assignment Remarks (Optional)
                   </label>
                   <input
@@ -546,28 +547,28 @@ export default function AssignAnswerScriptsPage() {
                     value={remarks}
                     onChange={(e) => setRemarks(e.target.value)}
                     placeholder="Optional notes for assignment audit history"
-                    className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                    className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
                   />
                 </div>
               </div>
 
               {/* Filter & Search Bar for Department Scripts */}
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-3 sm:flex-row sm:items-center">
                 <div className="relative flex-1">
-                  <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <SearchIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
                   <input
                     type="text"
                     value={scriptSearch}
                     onChange={(e) => setScriptSearch(e.target.value)}
                     placeholder="Filter scripts by Register Number, Packet, or Examiner..."
-                    className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-xs outline-none focus:border-[#0F766E]"
+                    className="dvs-input h-9 w-full rounded-xl pr-3 pl-9 text-xs"
                   />
                 </div>
 
                 <select
                   value={scriptAvailabilityFilter}
                   onChange={(e) => setScriptAvailabilityFilter(e.target.value)}
-                  className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 outline-none focus:border-[#0F766E]"
+                  className="dvs-input h-9 rounded-xl px-3 text-xs font-medium"
                 >
                   <option value="ALL">All Scripts ({eligibleScripts.length})</option>
                   <option value="UNASSIGNED">Unassigned (Available)</option>
@@ -585,7 +586,7 @@ export default function AssignAnswerScriptsPage() {
                         selectableScripts.every((s) => selectedScriptIds.includes(s.id));
                       setSelectedScriptIds(allSel ? [] : selectableScripts.map((s) => s.id));
                     }}
-                    className="h-9 shrink-0 rounded-lg border border-[#0F766E] bg-white px-3 text-xs font-semibold text-[#0F766E] hover:bg-teal-50 disabled:opacity-40"
+                    className="dvs-btn-secondary h-9 shrink-0 rounded-full px-3.5 text-xs font-semibold"
                   >
                     {selectableScripts.length > 0 &&
                     selectableScripts.every((s) => selectedScriptIds.includes(s.id))
@@ -597,7 +598,7 @@ export default function AssignAnswerScriptsPage() {
 
               {/* Action Bar */}
               {selectedPacketObj && (
-                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-4 sm:flex-row sm:items-center">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <StatusBadge label={`Packet: ${selectedPacketObj.packet_number}`} tone="slate" />
                     <StatusBadge
@@ -624,7 +625,7 @@ export default function AssignAnswerScriptsPage() {
                     type="button"
                     disabled={assigning || pendingAssignCount === 0}
                     onClick={() => setConfirmAssignOpen(true)}
-                    className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold"
                   >
                     <ClipboardCheckIcon className="h-4 w-4" />
                     {assignOption === 'PACKET'
@@ -657,8 +658,8 @@ export default function AssignAnswerScriptsPage() {
         </>
       ) : (
         <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs">
-            <span className="text-sm font-semibold text-slate-800">
+          <div className="dvs-card flex items-center justify-between rounded-[20px] border border-[#EAECEF] bg-white p-4">
+            <span className="text-sm font-semibold text-[#12131A]">
               Script Assignment Audit History
             </span>
             <select
@@ -667,7 +668,7 @@ export default function AssignAnswerScriptsPage() {
                 setHistoryPage(1);
                 setHistoryActiveFilter(e.target.value);
               }}
-              className="h-9 rounded-xl border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 outline-none"
+              className="dvs-input h-9 rounded-xl px-3 text-xs font-medium"
             >
               <option value="">All Assignments</option>
               <option value="true">Active Only</option>
@@ -706,7 +707,7 @@ export default function AssignAnswerScriptsPage() {
         open={Boolean(unassignTarget)}
         onClose={() => setUnassignTarget(null)}
         onConfirm={handleUnassign}
-        danger
+        warning
         loading={unassigning}
         title="Unassign Answer Script"
         message={

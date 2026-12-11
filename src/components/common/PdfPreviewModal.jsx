@@ -104,7 +104,7 @@ export default function PdfPreviewModal({ open, onClose, script, resource }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               Close
             </button>
@@ -112,7 +112,7 @@ export default function PdfPreviewModal({ open, onClose, script, resource }) {
               type="button"
               onClick={handleDownload}
               disabled={downloading || loading || Boolean(error)}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#182026] px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+              className="dvs-btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold"
             >
               <DownloadIcon className="h-4 w-4" />
               {downloading ? 'Downloading...' : 'Download PDF'}
@@ -123,7 +123,7 @@ export default function PdfPreviewModal({ open, onClose, script, resource }) {
     >
       {error && <AlertBanner type="error" message={error} />}
       {loading && (
-        <div className="flex h-[65vh] items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-600">
+        <div className="flex h-[65vh] items-center justify-center rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] text-sm text-[#646A7B]">
           Loading PDF document...
         </div>
       )}
@@ -131,7 +131,7 @@ export default function PdfPreviewModal({ open, onClose, script, resource }) {
         <iframe
           title={modalTitle}
           src={blobUrl}
-          className="h-[70vh] w-full rounded-xl border border-slate-200 bg-slate-100"
+          className="h-[70vh] w-full rounded-2xl border border-[#E5E8F0] bg-[#F5F6FB]"
         />
       )}
     </Modal>

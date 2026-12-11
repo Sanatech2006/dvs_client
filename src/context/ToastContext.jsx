@@ -6,17 +6,17 @@ const ToastContext = createContext(null);
 let toastSeq = 0;
 
 const TOAST_STYLES = {
-  success: 'border-emerald-200 bg-white text-slate-900 shadow-lg ring-1 ring-emerald-500/15',
-  error: 'border-rose-200 bg-white text-slate-900 shadow-lg ring-1 ring-rose-500/15',
-  warning: 'border-amber-200 bg-white text-slate-900 shadow-lg ring-1 ring-amber-500/15',
-  info: 'border-teal-200 bg-white text-slate-900 shadow-lg ring-1 ring-teal-500/15',
+  success: 'border-[#A7F3D0] bg-white text-[#12131A] shadow-[0_12px_32px_-8px_rgba(18,19,26,0.14)] ring-1 ring-[#10B981]/15',
+  error: 'border-[#FECDD3] bg-white text-[#12131A] shadow-[0_12px_32px_-8px_rgba(18,19,26,0.14)] ring-1 ring-[#F43F5E]/15',
+  warning: 'border-[#FDE68A] bg-white text-[#12131A] shadow-[0_12px_32px_-8px_rgba(18,19,26,0.14)] ring-1 ring-[#F59E0B]/15',
+  info: 'border-[#DCE3FF] bg-white text-[#12131A] shadow-[0_12px_32px_-8px_rgba(18,19,26,0.14)] ring-1 ring-[#3E38F5]/15',
 };
 
 const DOT_STYLES = {
-  success: 'bg-emerald-500',
-  error: 'bg-rose-500',
-  warning: 'bg-amber-500',
-  info: 'bg-teal-600',
+  success: 'bg-[#10B981]',
+  error: 'bg-[#F43F5E]',
+  warning: 'bg-[#F59E0B]',
+  info: 'bg-[#3E38F5]',
 };
 
 export function ToastProvider({ children }) {
@@ -65,13 +65,13 @@ export function ToastProvider({ children }) {
               }`}
             />
             <div className="min-w-0 flex-1">
-              {item.title && <p className="text-xs font-semibold text-slate-900">{item.title}</p>}
-              {item.message && <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{item.message}</p>}
+              {item.title && <p className="text-xs font-semibold text-[#12131A]">{item.title}</p>}
+              {item.message && <p className="mt-0.5 text-xs leading-relaxed text-[#646A7B]">{item.message}</p>}
             </div>
             <button
               type="button"
               onClick={() => dismiss(item.id)}
-              className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+              className="rounded-lg p-1 text-[#7A8194] transition hover:bg-[#F4F5FA] hover:text-[#12131A]"
               aria-label="Close notification"
             >
               <CloseIcon className="h-3.5 w-3.5" />

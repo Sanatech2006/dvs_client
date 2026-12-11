@@ -16,8 +16,26 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    background-color: #f8fafb;
-    color: #111827;
+    background-color: #f5f6fb;
+    color: #12131a;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #eff1f7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cfd5e3;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #aeb7cc;
   }
 
   button,
@@ -44,6 +62,180 @@
   }
 }
 
-.dvs-hero-gradient {
-  background: linear-gradient(145deg, #0f766e 0%, #115e59 100%);
+@layer components {
+  .dvs-brand-gradient {
+    background: linear-gradient(135deg, #3e38f5 0%, #6334f6 52%, #8b3cf6 100%);
+  }
+
+  .dvs-hero-canvas {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(99, 52, 246, 0.08), transparent 44%),
+      radial-gradient(circle at 86% 18%, rgba(62, 56, 245, 0.07), transparent 42%),
+      #f5f6fb;
+  }
+
+  .dvs-login-canvas {
+    background-color: #0d1126;
+    background-image:
+      radial-gradient(ellipse 75% 60% at 14% 16%, rgba(62, 56, 245, 0.34), transparent 62%),
+      radial-gradient(ellipse 65% 55% at 88% 84%, rgba(139, 60, 246, 0.24), transparent 60%),
+      radial-gradient(ellipse 46% 38% at 72% 12%, rgba(245, 158, 11, 0.1), transparent 58%);
+  }
+
+  .dvs-login-grid {
+    background-image:
+      linear-gradient(to right, rgba(165, 180, 252, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(165, 180, 252, 0.065) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .dvs-card {
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px -4px rgba(18, 19, 26, 0.05);
+  }
+
+  .dvs-icon-frame {
+    background-color: #f6f7fb;
+    border: 1px solid #e6e9f2;
+    color: #3e38f5;
+    box-shadow: 0 1px 2px rgba(18, 19, 26, 0.04);
+  }
+
+  .dvs-input {
+    border: 1px solid #dfe3ee;
+    background-color: #ffffff;
+    color: #12131a;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+  .dvs-input::placeholder {
+    color: #9298aa;
+  }
+  .dvs-input:focus {
+    outline: none;
+    border-color: #3e38f5;
+    box-shadow: 0 0 0 3px rgba(62, 56, 245, 0.14);
+  }
+
+  .dvs-btn-primary {
+    background-color: #3e38f5;
+    color: #ffffff;
+    border: 1px solid #3731e0;
+    box-shadow: 0 6px 16px -4px rgba(62, 56, 245, 0.36);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  }
+  .dvs-btn-primary:not(:disabled):hover {
+    background-color: #312cd6;
+    border-color: #2924c2;
+    box-shadow: 0 8px 20px -4px rgba(62, 56, 245, 0.44);
+  }
+  .dvs-btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(62, 56, 245, 0.28);
+  }
+  .dvs-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .dvs-btn-dark {
+    background-color: #12131a;
+    color: #ffffff;
+    border: 1px solid #12131a;
+    box-shadow: 0 4px 12px -2px rgba(18, 19, 26, 0.24);
+    transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .dvs-btn-dark:not(:disabled):hover {
+    background-color: #242634;
+    border-color: #242634;
+  }
+  .dvs-btn-dark:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(18, 19, 26, 0.22);
+  }
+  .dvs-btn-dark:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .dvs-btn-secondary {
+    background-color: #ffffff;
+    color: #1f2333;
+    border: 1px solid #dde1ec;
+    box-shadow: 0 1px 2px rgba(18, 19, 26, 0.04);
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .dvs-btn-secondary:not(:disabled):hover {
+    background-color: #f4f5fa;
+    border-color: #c5cbe0;
+    color: #12131a;
+  }
+  .dvs-btn-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(62, 56, 245, 0.16);
+  }
+  .dvs-btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .dvs-btn-edit {
+    background-color: #eef2ff;
+    color: #3731e0;
+    border: 1px solid #d5ddff;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .dvs-btn-edit:not(:disabled):hover {
+    background-color: #e0e7ff;
+    border-color: #bac6ff;
+    color: #2823bd;
+  }
+  .dvs-btn-edit:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(62, 56, 245, 0.2);
+  }
+  .dvs-btn-edit:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .dvs-btn-delete {
+    background-color: #fff1f2;
+    color: #e11d48;
+    border: 1px solid #fecdd3;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .dvs-btn-delete:not(:disabled):hover {
+    background-color: #e11d48;
+    border-color: #be123c;
+    color: #ffffff;
+  }
+  .dvs-btn-delete:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+  }
+  .dvs-btn-delete:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .dvs-btn-warning {
+    background-color: #fffbeb;
+    color: #b45309;
+    border: 1px solid #fde68a;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .dvs-btn-warning:not(:disabled):hover {
+    background-color: #d97706;
+    border-color: #b45309;
+    color: #ffffff;
+  }
+  .dvs-btn-warning:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+  }
+  .dvs-btn-warning:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 }

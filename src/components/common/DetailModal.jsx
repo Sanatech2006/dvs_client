@@ -21,7 +21,7 @@ export default function DetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-[#182026] px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800"
+            className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-semibold"
           >
             Close
           </button>
@@ -32,14 +32,14 @@ export default function DetailModal({
         {fields.map((f, idx) => (
           <div
             key={idx}
-            className={`rounded-xl border border-slate-100 bg-slate-50/70 p-3 ${
+            className={`rounded-xl border border-[#EAECEF] bg-[#F7F8FC] p-3 ${
               f.fullWidth ? 'sm:col-span-2' : ''
             }`}
           >
-            <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+            <dt className="text-[11px] font-semibold tracking-wider text-[#646A7B] uppercase">
               {f.label}
             </dt>
-            <dd className="mt-1 text-sm font-medium text-slate-900">{f.value ?? '—'}</dd>
+            <dd className="mt-1 text-sm font-medium text-[#12131A]">{f.value ?? '—'}</dd>
           </div>
         ))}
       </dl>

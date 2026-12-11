@@ -73,18 +73,18 @@ export default function DataTable({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#E5EAE8] bg-white shadow-xs">
+    <div className="dvs-card overflow-hidden rounded-[20px] border border-[#EAECEF] bg-white">
       {/* Contextual Bulk Action Bar */}
       {selectable && selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-teal-200 bg-teal-50/70 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DCE3FF] bg-[#EEF2FF] px-5 py-2.5">
           <div className="flex items-center gap-3 text-xs">
-            <span className="inline-flex h-6 items-center rounded-full bg-[#0F766E] px-2.5 font-semibold text-white">
+            <span className="inline-flex h-6 items-center rounded-full bg-[#3E38F5] px-2.5 font-semibold text-white">
               {selectedIds.length} selected
             </span>
             <button
               type="button"
               onClick={() => onSelectionChange?.([])}
-              className="font-medium text-slate-600 hover:text-slate-900"
+              className="font-medium text-[#4A5060] transition hover:text-[#12131A]"
             >
               Clear selection
             </button>
@@ -94,18 +94,18 @@ export default function DataTable({
       )}
 
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-200/80 text-left text-sm">
-          <thead className="bg-slate-50/90">
+        <table className="min-w-full divide-y divide-[#ECEEF4] text-left text-sm">
+          <thead className="bg-[#F7F8FC]">
             <tr>
               {selectable && (
-                <th className="w-10 px-4 py-3">
+                <th className="w-10 px-4 py-3.5">
                   <input
                     type="checkbox"
                     checked={allChecked}
                     disabled={selectableRows.length === 0 || loading}
                     onChange={toggleAll}
                     aria-label="Select all rows"
-                    className="h-4 w-4 rounded border-slate-300 accent-[#0F766E]"
+                    className="h-4 w-4 rounded border-[#CBD2E1] accent-[#3E38F5]"
                   />
                 </th>
               )}
@@ -114,7 +114,7 @@ export default function DataTable({
                 return (
                   <th
                     key={col.key}
-                    className={`px-4 py-3 text-[11px] font-semibold tracking-wider text-slate-500 uppercase whitespace-nowrap ${
+                    className={`px-4 py-3.5 text-[11px] font-semibold tracking-wider text-[#646A7B] uppercase whitespace-nowrap ${
                       col.headerClassName || ''
                     }`}
                   >
@@ -122,7 +122,7 @@ export default function DataTable({
                       <button
                         type="button"
                         onClick={() => handleSortClick(col)}
-                        className="inline-flex items-center gap-1 text-left transition hover:text-slate-900"
+                        className="inline-flex items-center gap-1 text-left transition hover:text-[#3E38F5]"
                       >
                         <span>{col.label}</span>
                         <SortArrowsIcon direction={dir} />
@@ -135,18 +135,18 @@ export default function DataTable({
               })}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white">
+          <tbody className="divide-y divide-[#F1F3F8] bg-white">
             {loading ? (
               Array.from({ length: 5 }).map((_, idx) => (
                 <tr key={`skeleton-${idx}`}>
                   {selectable && (
                     <td className="px-4 py-3.5">
-                      <div className="h-4 w-4 animate-pulse rounded bg-slate-100" />
+                      <div className="h-4 w-4 animate-pulse rounded bg-[#EFF1F7]" />
                     </td>
                   )}
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-3.5">
-                      <div className="h-4 w-3/4 animate-pulse rounded bg-slate-100" />
+                      <div className="h-4 w-3/4 animate-pulse rounded bg-[#EFF1F7]" />
                     </td>
                   ))}
                 </tr>
@@ -158,8 +158,8 @@ export default function DataTable({
                   className="px-6 py-12 text-center"
                 >
                   <div className="mx-auto max-w-sm space-y-2">
-                    <p className="text-sm font-semibold text-slate-800">{emptyTitle}</p>
-                    <p className="text-xs leading-relaxed text-slate-500">{emptyDescription}</p>
+                    <p className="text-sm font-semibold text-[#12131A]">{emptyTitle}</p>
+                    <p className="text-xs leading-relaxed text-[#646A7B]">{emptyDescription}</p>
                     {emptyAction && <div className="pt-2">{emptyAction}</div>}
                   </div>
                 </td>
@@ -173,25 +173,25 @@ export default function DataTable({
                   <tr
                     key={rowId}
                     className={`transition-colors ${
-                      isChecked ? 'bg-teal-50/50' : 'hover:bg-slate-50/80'
+                      isChecked ? 'bg-[#F0F3FF]' : 'hover:bg-[#F9FAFD]'
                     }`}
                   >
                     {selectable && (
-                      <td className="px-4 py-3">
+                      <td className="px-4 py-3.5">
                         <input
                           type="checkbox"
                           checked={isChecked}
                           disabled={!canSelect}
                           onChange={() => toggleRow(rowId)}
                           aria-label={`Select row ${rowId}`}
-                          className="h-4 w-4 rounded border-slate-300 accent-[#0F766E] disabled:opacity-35"
+                          className="h-4 w-4 rounded border-[#CBD2E1] accent-[#3E38F5] disabled:opacity-35"
                         />
                       </td>
                     )}
                     {columns.map((col) => (
                       <td
                         key={col.key}
-                        className={`px-4 py-3 text-slate-700 align-middle ${col.cellClassName || ''}`}
+                        className={`px-4 py-3.5 text-[#333747] align-middle ${col.cellClassName || ''}`}
                       >
                         {col.render ? col.render(row, rowIndex) : row[col.key] ?? '—'}
                       </td>
@@ -205,16 +205,17 @@ export default function DataTable({
       </div>
 
       {onPageChange && totalCount > pageSize && (
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 bg-slate-50/60 px-4 py-3 text-xs text-slate-600 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#ECEEF4] bg-[#FAFBFD] px-5 py-3 text-xs text-[#646A7B] sm:flex-row">
           <span className="tabular-nums">
-            Page <strong>{page}</strong> of <strong>{totalPages}</strong> • {totalCount} records
+            Page <strong className="text-[#12131A]">{page}</strong> of{' '}
+            <strong className="text-[#12131A]">{totalPages}</strong> • {totalCount} records
           </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => onPageChange(page - 1)}
               disabled={page <= 1 || loading}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40"
+              className="dvs-btn-secondary rounded-full px-3.5 py-1.5 font-medium"
             >
               Previous
             </button>
@@ -222,7 +223,7 @@ export default function DataTable({
               type="button"
               onClick={() => onPageChange(page + 1)}
               disabled={page >= totalPages || loading}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-40"
+              className="dvs-btn-secondary rounded-full px-3.5 py-1.5 font-medium"
             >
               Next
             </button>

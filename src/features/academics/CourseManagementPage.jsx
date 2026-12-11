@@ -21,6 +21,7 @@ import DataTable from '../../components/common/DataTable';
 import DetailModal from '../../components/common/DetailModal';
 import ExcelBulkModal from '../../components/common/ExcelBulkModal';
 import {
+  BookOpenIcon,
   DownloadIcon,
   EyeIcon,
   PencilIcon,
@@ -350,24 +351,24 @@ export default function CourseManagementPage() {
         <button
           type="button"
           onClick={onView}
-          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+          className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
         >
-          <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+          <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
           View
         </button>
       )}
       <button
         type="button"
         onClick={onEdit}
-        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+        className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
       >
-        <PencilIcon className="h-3.5 w-3.5 text-slate-500" />
+        <PencilIcon className="h-3.5 w-3.5" />
         Edit
       </button>
       <button
         type="button"
         onClick={onDelete}
-        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 transition hover:bg-rose-100"
+        className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
       >
         <TrashIcon className="h-3.5 w-3.5" />
         Delete
@@ -380,7 +381,7 @@ export default function CourseManagementPage() {
       key: 'course_code',
       label: 'Course Code',
       sortable: true,
-      render: (r) => <span className="font-semibold text-slate-900">{r.course_code}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.course_code}</span>,
     },
     { key: 'course_title', label: 'Course Title', sortable: true },
     {
@@ -397,7 +398,7 @@ export default function CourseManagementPage() {
       sortable: true,
       sortKey: 'annotated_packets_count',
       render: (r) => (
-        <span className="font-semibold text-slate-700 tabular-nums">{r.packets_count ?? 0}</span>
+        <span className="font-semibold text-[#12131A] tabular-nums">{r.packets_count ?? 0}</span>
       ),
     },
     {
@@ -430,7 +431,7 @@ export default function CourseManagementPage() {
     {
       key: 'examination_name',
       label: 'Examination Name',
-      render: (r) => <span className="font-semibold text-slate-900">{r.examination_name}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.examination_name}</span>,
     },
     { key: 'start_date', label: 'Start Date' },
     { key: 'end_date', label: 'End Date' },
@@ -465,23 +466,23 @@ export default function CourseManagementPage() {
           <button
             type="button"
             onClick={downloadCourseTemplate}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium whitespace-nowrap text-slate-700 hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap"
           >
-            <DownloadIcon className="h-4 w-4 shrink-0 text-[#0F766E]" />
+            <DownloadIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
             Template
           </button>
           <button
             type="button"
             onClick={() => setCourseBulkOpen(true)}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#0F766E] bg-teal-50/70 px-3.5 text-sm font-semibold whitespace-nowrap text-[#0F766E] hover:bg-teal-100"
+            className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap"
           >
-            <UploadCloudIcon className="h-4 w-4 shrink-0" />
+            <UploadCloudIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
             Bulk Upload Excel
           </button>
           <button
             type="button"
             onClick={openCreateCourse}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-4 text-sm font-semibold whitespace-nowrap text-white hover:bg-slate-800"
+            className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap"
           >
             <PlusIcon className="h-4 w-4 shrink-0" />
             Add Course
@@ -493,7 +494,7 @@ export default function CourseManagementPage() {
       <button
         type="button"
         onClick={openCreateExam}
-        className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-4 text-sm font-semibold whitespace-nowrap text-white hover:bg-slate-800"
+        className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap"
       >
         <PlusIcon className="h-4 w-4 shrink-0" />
         Add Examination
@@ -504,13 +505,14 @@ export default function CourseManagementPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={BookOpenIcon}
         title="Course Management"
         subtitle="Manage academic courses and examination sessions."
         actions={renderTabActions()}
       />
 
       {/* Sub-navigation Tabs */}
-      <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[#E5EAE8] bg-white p-1.5 shadow-xs">
+      <div className="dvs-card inline-flex flex-wrap gap-1 rounded-full border border-[#EAECEF] bg-white p-1">
         {[
           { key: 'courses', label: 'Courses' },
           { key: 'examinations', label: 'Examinations' },
@@ -519,10 +521,10 @@ export default function CourseManagementPage() {
             key={tab.key}
             type="button"
             onClick={() => setActiveTab(tab.key)}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
               activeTab === tab.key
-                ? 'bg-[#0F766E] text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                ? 'dvs-btn-primary'
+                : 'text-[#5E6472] hover:bg-[#F5F6FB] hover:text-[#12131A]'
             }`}
           >
             {tab.label}
@@ -541,9 +543,9 @@ export default function CourseManagementPage() {
       {/* TAB 1: COURSES */}
       {activeTab === 'courses' && (
         <>
-          <div className="flex flex-col gap-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+          <div className="dvs-card flex flex-col gap-3 rounded-[20px] border border-[#EAECEF] bg-white p-4 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
               <input
                 type="text"
                 value={courseSearch}
@@ -552,7 +554,7 @@ export default function CourseManagementPage() {
                   setCourseSearch(e.target.value);
                 }}
                 placeholder="Search by Course Code, Title, or Department..."
-                className="h-10 w-full rounded-xl border border-slate-300 pr-3.5 pl-10 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl pr-3.5 pl-10 text-sm"
               />
             </div>
             <SearchableSelect
@@ -575,7 +577,7 @@ export default function CourseManagementPage() {
                   setCourseDeptFilter('');
                   setCoursesOrdering('');
                 }}
-                className="h-10 shrink-0 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-600 hover:bg-slate-50"
+                className="dvs-btn-secondary h-10 shrink-0 rounded-full px-4 text-sm font-medium"
               >
                 Reset
               </button>
@@ -602,7 +604,7 @@ export default function CourseManagementPage() {
               <button
                 type="button"
                 onClick={() => setBulkDeleteCoursesOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700"
+                className="dvs-btn-delete inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
               >
                 <TrashIcon className="h-3.5 w-3.5" />
                 Delete Selected
@@ -643,7 +645,7 @@ export default function CourseManagementPage() {
             <button
               type="button"
               onClick={() => setCourseFormOpen(false)}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               Cancel
             </button>
@@ -651,7 +653,7 @@ export default function CourseManagementPage() {
               type="submit"
               form="course-form"
               disabled={saving}
-              className="rounded-xl bg-[#182026] px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="dvs-btn-primary rounded-full px-5 py-2 text-sm font-semibold"
             >
               {saving ? 'Saving...' : editingCourse ? 'Save Changes' : 'Create Course'}
             </button>
@@ -662,8 +664,8 @@ export default function CourseManagementPage() {
           {modalError && <AlertBanner type="error" message={modalError} />}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Course Code <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Course Code <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="text"
@@ -673,15 +675,15 @@ export default function CourseManagementPage() {
                   setFieldErrors((prev) => ({ ...prev, course_code: '' }));
                 }}
                 placeholder="e.g. CS301"
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm uppercase outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm uppercase"
               />
               {fieldErrors.course_code && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.course_code}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.course_code}</p>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Department Code <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Department Code <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="text"
@@ -691,17 +693,17 @@ export default function CourseManagementPage() {
                   setFieldErrors((prev) => ({ ...prev, department_code: '' }));
                 }}
                 placeholder="e.g. CSE"
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm uppercase outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm uppercase"
               />
               {fieldErrors.department_code && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.department_code}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.department_code}</p>
               )}
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Course Title <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Course Title <span className="text-[#E11D48]">*</span>
             </label>
             <input
               type="text"
@@ -711,17 +713,17 @@ export default function CourseManagementPage() {
                 setFieldErrors((prev) => ({ ...prev, course_title: '' }));
               }}
               placeholder="e.g. Database Management Systems"
-              className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
             />
             {fieldErrors.course_title && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.course_title}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.course_title}</p>
             )}
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Year <span className="font-normal text-slate-400">(Optional)</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Year <span className="font-normal text-[#646A7B]">(Optional)</span>
               </label>
               <input
                 type="number"
@@ -735,13 +737,13 @@ export default function CourseManagementPage() {
                   setFieldErrors((prev) => ({ ...prev, year: '' }));
                 }}
                 placeholder="e.g. 2"
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
-              {fieldErrors.year && <p className="mt-1 text-xs text-rose-600">{fieldErrors.year}</p>}
+              {fieldErrors.year && <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.year}</p>}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Semester <span className="font-normal text-slate-400">(Optional)</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Semester <span className="font-normal text-[#646A7B]">(Optional)</span>
               </label>
               <input
                 type="number"
@@ -755,10 +757,10 @@ export default function CourseManagementPage() {
                   setFieldErrors((prev) => ({ ...prev, semester: '' }));
                 }}
                 placeholder="e.g. 4"
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
               {fieldErrors.semester && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.semester}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.semester}</p>
               )}
             </div>
           </div>
@@ -775,7 +777,7 @@ export default function CourseManagementPage() {
             <button
               type="button"
               onClick={() => setExamFormOpen(false)}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               Cancel
             </button>
@@ -783,7 +785,7 @@ export default function CourseManagementPage() {
               type="submit"
               form="exam-form"
               disabled={saving}
-              className="rounded-xl bg-[#182026] px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="dvs-btn-primary rounded-full px-5 py-2 text-sm font-semibold"
             >
               {saving ? 'Saving...' : 'Save Examination'}
             </button>
@@ -794,52 +796,52 @@ export default function CourseManagementPage() {
           {modalError && <AlertBanner type="error" message={modalError} />}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Examination Name <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Examination Name <span className="text-[#E11D48]">*</span>
             </label>
             <input
               type="text"
               value={examForm.examination_name}
               onChange={(e) => setExamForm({ ...examForm, examination_name: e.target.value })}
               placeholder="e.g. Nov/Dec 2026 End Semester"
-              className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Start Date <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Start Date <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="date"
                 value={examForm.start_date}
                 onChange={(e) => setExamForm({ ...examForm, start_date: e.target.value })}
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                End Date <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                End Date <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="date"
                 value={examForm.end_date}
                 onChange={(e) => setExamForm({ ...examForm, end_date: e.target.value })}
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
               {fieldErrors.end_date && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.end_date}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.end_date}</p>
               )}
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">Status</label>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">Status</label>
             <select
               value={examForm.status}
               onChange={(e) => setExamForm({ ...examForm, status: e.target.value })}
-              className="h-10 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
             >
               <option value="DRAFT">Draft</option>
               <option value="ACTIVE">Active</option>

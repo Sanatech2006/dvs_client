@@ -19,6 +19,7 @@ import DataTable from '../../components/common/DataTable';
 import DetailModal from '../../components/common/DetailModal';
 import ExcelBulkModal from '../../components/common/ExcelBulkModal';
 import {
+  AcademicCapIcon,
   DownloadIcon,
   EyeIcon,
   PencilIcon,
@@ -239,7 +240,7 @@ export default function StudentManagementPage() {
       key: 'register_number',
       label: 'Register Number',
       sortable: true,
-      render: (row) => <span className="font-semibold text-slate-900">{row.register_number}</span>,
+      render: (row) => <span className="font-semibold text-[#12131A]">{row.register_number}</span>,
     },
     {
       key: 'course_code',
@@ -247,8 +248,8 @@ export default function StudentManagementPage() {
       sortable: true,
       render: (row) => (
         <div className="min-w-0">
-          <p className="font-semibold text-slate-900">{row.course_code}</p>
-          <p className="truncate text-xs text-slate-500">{row.course_title || '—'}</p>
+          <p className="font-semibold text-[#12131A]">{row.course_code}</p>
+          <p className="truncate text-xs text-[#646A7B]">{row.course_title || '—'}</p>
         </div>
       ),
     },
@@ -257,7 +258,7 @@ export default function StudentManagementPage() {
       label: 'Packet Number',
       sortable: true,
       sortKey: 'packet__packet_number',
-      render: (row) => <span className="font-semibold text-[#0F766E]">{row.packet_number}</span>,
+      render: (row) => <span className="font-semibold text-[#3E38F5]">{row.packet_number}</span>,
     },
     {
       key: 'department_code',
@@ -286,23 +287,23 @@ export default function StudentManagementPage() {
           <button
             type="button"
             onClick={() => setViewItem(row)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
             View
           </button>
           <button
             type="button"
             onClick={() => openEditModal(row)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <PencilIcon className="h-3.5 w-3.5 text-slate-500" />
+            <PencilIcon className="h-3.5 w-3.5" />
             Edit
           </button>
           <button
             type="button"
             onClick={() => setDeleteTarget(row)}
-            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 transition hover:bg-rose-100"
+            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
             <TrashIcon className="h-3.5 w-3.5" />
             Delete
@@ -315,6 +316,7 @@ export default function StudentManagementPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={AcademicCapIcon}
         title="Student Management"
         subtitle="Register students against courses and packets individually or through validated Excel bulk upload."
         actions={
@@ -322,23 +324,23 @@ export default function StudentManagementPage() {
             <button
               type="button"
               onClick={downloadStudentTemplate}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium whitespace-nowrap text-slate-700 transition hover:bg-slate-50"
+              className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap"
             >
-              <DownloadIcon className="h-4 w-4 shrink-0 text-[#0F766E]" />
+              <DownloadIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
               Template
             </button>
             <button
               type="button"
               onClick={() => setBulkOpen(true)}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#0F766E] bg-teal-50/70 px-3.5 text-sm font-semibold whitespace-nowrap text-[#0F766E] transition hover:bg-teal-100"
+              className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap"
             >
-              <UploadCloudIcon className="h-4 w-4 shrink-0" />
+              <UploadCloudIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
               Bulk Upload Excel
             </button>
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-slate-800"
+              className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap"
             >
               <PlusIcon className="h-4 w-4 shrink-0" />
               Add Student
@@ -355,7 +357,7 @@ export default function StudentManagementPage() {
             <>
               Students must belong to an existing Packet Number. Create courses, question templates,
               and packets first under{' '}
-              <Link to="/packets" className="font-semibold underline">
+              <Link to="/packets" className="font-semibold text-[#3E38F5] underline hover:text-[#312CD6]">
                 Packet Management
               </Link>
               .
@@ -373,9 +375,9 @@ export default function StudentManagementPage() {
       )}
 
       {/* Search & Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+      <div className="dvs-card flex flex-col gap-3 rounded-[20px] border border-[#EAECEF] bg-white p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
           <input
             type="text"
             value={search}
@@ -384,7 +386,7 @@ export default function StudentManagementPage() {
               setSearch(e.target.value);
             }}
             placeholder="Search by Register Number, Course Code, or Packet..."
-            className="h-10 w-full rounded-xl border border-slate-300 bg-white pr-3.5 pl-10 text-sm outline-none transition focus:border-[#0F766E] focus:ring-2 focus:ring-teal-500/15"
+            className="dvs-input h-10 w-full rounded-xl pr-3.5 pl-10 text-sm"
           />
         </div>
         <SearchableSelect
@@ -423,7 +425,7 @@ export default function StudentManagementPage() {
               setPacketFilter('');
               setOrdering('');
             }}
-            className="h-10 shrink-0 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="dvs-btn-secondary h-10 shrink-0 rounded-full px-4 text-sm font-medium"
           >
             Reset
           </button>
@@ -449,7 +451,7 @@ export default function StudentManagementPage() {
           <button
             type="button"
             onClick={() => setBulkDeleteOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700"
+            className="dvs-btn-delete inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
           >
             <TrashIcon className="h-3.5 w-3.5" />
             Delete Selected
@@ -461,7 +463,7 @@ export default function StudentManagementPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#182026] px-4 py-2 text-xs font-semibold text-white"
+            className="dvs-btn-primary inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold"
           >
             <PlusIcon className="h-3.5 w-3.5" />
             Add First Student
@@ -508,7 +510,7 @@ export default function StudentManagementPage() {
               type="button"
               onClick={() => setFormOpen(false)}
               disabled={saving}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               Cancel
             </button>
@@ -516,7 +518,7 @@ export default function StudentManagementPage() {
               type="submit"
               form="student-form"
               disabled={saving}
-              className="rounded-xl bg-[#182026] px-5 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
+              className="dvs-btn-primary rounded-full px-5 py-2 text-sm font-semibold"
             >
               {saving ? 'Saving...' : editingItem ? 'Save Changes' : 'Create Student'}
             </button>
@@ -527,8 +529,8 @@ export default function StudentManagementPage() {
           {formError && <AlertBanner type="error" message={formError} />}
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Register Number <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Register Number <span className="text-[#E11D48]">*</span>
             </label>
             <input
               type="text"
@@ -538,16 +540,16 @@ export default function StudentManagementPage() {
                 setFieldErrors((prev) => ({ ...prev, register_number: '' }));
               }}
               placeholder="e.g. 24CS001"
-              className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
             />
             {fieldErrors.register_number && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.register_number}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.register_number}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Packet Number <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Packet Number <span className="text-[#E11D48]">*</span>
             </label>
             <SearchableSelect
               placeholder="Select Packet Number..."
@@ -562,13 +564,13 @@ export default function StudentManagementPage() {
               }))}
             />
             {fieldErrors.packet_number && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.packet_number}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.packet_number}</p>
             )}
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-semibold text-slate-700">
-              Course Code <span className="text-rose-600">*</span>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Course Code <span className="text-[#E11D48]">*</span>
             </label>
             <input
               type="text"
@@ -578,10 +580,10 @@ export default function StudentManagementPage() {
                 setFieldErrors((prev) => ({ ...prev, course_code: '' }));
               }}
               placeholder="Auto-filled from Packet (e.g. CS301)"
-              className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm uppercase outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 w-full rounded-xl px-3 text-sm uppercase"
             />
             {fieldErrors.course_code && (
-              <p className="mt-1 text-xs text-rose-600">{fieldErrors.course_code}</p>
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.course_code}</p>
             )}
           </div>
         </form>

@@ -7,7 +7,7 @@ import {
 } from '../../api/reports';
 import AlertBanner from '../../components/common/AlertBanner';
 import DataTable from '../../components/common/DataTable';
-import { DownloadIcon } from '../../components/common/Icons';
+import { ChartBarIcon, DownloadIcon } from '../../components/common/Icons';
 import PageHeader from '../../components/common/PageHeader';
 import SearchableSelect from '../../components/common/SearchableSelect';
 import StatusBadge from '../../components/common/StatusBadge';
@@ -80,15 +80,15 @@ export default function ReportsPage() {
     {
       key: 'packet_number',
       label: 'Packet Number',
-      render: (r) => <span className="font-semibold text-[#0F766E]">{r.packet_number}</span>,
+      render: (r) => <span className="font-semibold text-[#3E38F5]">{r.packet_number}</span>,
     },
     {
       key: 'course_code',
       label: 'Course',
       render: (r) => (
         <div>
-          <p className="font-medium text-slate-900">{r.course_code}</p>
-          <p className="text-xs text-slate-500">{r.course_title}</p>
+          <p className="font-medium text-[#12131A]">{r.course_code}</p>
+          <p className="text-xs text-[#646A7B]">{r.course_title}</p>
         </div>
       ),
     },
@@ -103,7 +103,7 @@ export default function ReportsPage() {
       label: 'Uploaded / Expected',
       render: (r) => (
         <span className="tabular-nums">
-          <strong>{r.uploaded_scripts}</strong> / {r.expected_scripts}
+          <strong className="text-[#12131A]">{r.uploaded_scripts}</strong> / {r.expected_scripts}
         </span>
       ),
     },
@@ -133,7 +133,7 @@ export default function ReportsPage() {
     {
       key: 'staff_id',
       label: 'Staff ID',
-      render: (r) => <span className="font-semibold text-slate-900">{r.staff_id}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.staff_id}</span>,
     },
     { key: 'staff_name', label: 'Examiner Name' },
     {
@@ -144,7 +144,7 @@ export default function ReportsPage() {
     {
       key: 'total_assigned',
       label: 'Total Assigned',
-      render: (r) => <span className="font-bold text-slate-900 tabular-nums">{r.total_assigned}</span>,
+      render: (r) => <span className="font-bold text-[#12131A] tabular-nums">{r.total_assigned}</span>,
     },
     { key: 'pending_count', label: 'Pending' },
     { key: 'in_progress_count', label: 'In Progress' },
@@ -157,7 +157,7 @@ export default function ReportsPage() {
       key: 'packet_numbers',
       label: 'Packets Covered',
       render: (r) => (
-        <span className="text-xs text-slate-600">
+        <span className="text-xs text-[#646A7B]">
           {r.packet_numbers?.length ? r.packet_numbers.join(', ') : '—'}
         </span>
       ),
@@ -168,7 +168,7 @@ export default function ReportsPage() {
     {
       key: 'course_code',
       label: 'Course Code',
-      render: (r) => <span className="font-semibold text-slate-900">{r.course_code}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.course_code}</span>,
     },
     { key: 'course_title', label: 'Course Title' },
     {
@@ -203,7 +203,7 @@ export default function ReportsPage() {
     {
       key: 'register_number',
       label: 'Register Number',
-      render: (r) => <span className="font-semibold text-slate-900">{r.register_number}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.register_number}</span>,
     },
     { key: 'packet_number', label: 'Packet' },
     { key: 'course_code', label: 'Course' },
@@ -235,7 +235,7 @@ export default function ReportsPage() {
     {
       key: 'grand_total',
       label: 'Marks',
-      render: (r) => <span className="font-medium tabular-nums">{r.grand_total ?? '—'}</span>,
+      render: (r) => <span className="font-medium text-[#12131A] tabular-nums">{r.grand_total ?? '—'}</span>,
     },
   ];
 
@@ -244,6 +244,7 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={ChartBarIcon}
         title="Reports"
         subtitle="Filter live valuation records and export Excel or PDF reports."
         actions={
@@ -252,7 +253,7 @@ export default function ReportsPage() {
               type="button"
               onClick={loadReports}
               disabled={loading}
-              className="h-10 shrink-0 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-medium whitespace-nowrap text-slate-700 hover:bg-slate-50"
+              className="dvs-btn-secondary h-10 shrink-0 rounded-full px-4 text-sm font-medium whitespace-nowrap"
             >
               Refresh
             </button>
@@ -260,16 +261,16 @@ export default function ReportsPage() {
               type="button"
               onClick={() => handleExport('pdf')}
               disabled={Boolean(exportingType) || loading}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#0F766E] bg-teal-50/70 px-3.5 text-sm font-semibold whitespace-nowrap text-[#0F766E] hover:bg-teal-100 disabled:opacity-50"
+              className="dvs-btn-secondary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap"
             >
-              <DownloadIcon className="h-4 w-4 shrink-0" />
+              <DownloadIcon className="h-4 w-4 shrink-0 text-[#3E38F5]" />
               {exportingType === 'pdf' ? 'Exporting PDF...' : 'Export PDF'}
             </button>
             <button
               type="button"
               onClick={() => handleExport('excel')}
               disabled={Boolean(exportingType) || loading}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-4 text-sm font-semibold whitespace-nowrap text-white hover:bg-slate-800 disabled:opacity-50"
+              className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap"
             >
               <DownloadIcon className="h-4 w-4 shrink-0" />
               {exportingType === 'excel' ? 'Exporting Excel...' : 'Export Excel'}
@@ -281,7 +282,7 @@ export default function ReportsPage() {
       {error && <AlertBanner type="error" message={error} onClose={() => setError('')} />}
 
       {/* Filter Bar (including Date Range) */}
-      <div className="space-y-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs">
+      <div className="dvs-card space-y-3 rounded-[20px] border border-[#EAECEF] bg-white p-4">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <SearchableSelect
             placeholder="All Departments"
@@ -332,7 +333,7 @@ export default function ReportsPage() {
           <select
             value={filters.assignment_status}
             onChange={(e) => setFilters({ ...filters, assignment_status: e.target.value })}
-            className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#0F766E]"
+            className="dvs-input h-10 rounded-xl px-3 text-sm"
           >
             <option value="">All Assignment States</option>
             <option value="assigned">Assigned Only</option>
@@ -340,22 +341,22 @@ export default function ReportsPage() {
           </select>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-500">From</span>
+            <span className="text-xs font-medium text-[#646A7B]">From</span>
             <input
               type="date"
               value={filters.start_date}
               onChange={(e) => setFilters({ ...filters, start_date: e.target.value })}
-              className="h-10 flex-1 rounded-xl border border-slate-300 px-3 text-sm text-slate-700 outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 flex-1 rounded-xl px-3 text-sm"
             />
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium text-slate-500">To</span>
+            <span className="text-xs font-medium text-[#646A7B]">To</span>
             <input
               type="date"
               value={filters.end_date}
               onChange={(e) => setFilters({ ...filters, end_date: e.target.value })}
-              className="h-10 flex-1 rounded-xl border border-slate-300 px-3 text-sm text-slate-700 outline-none focus:border-[#0F766E]"
+              className="dvs-input h-10 flex-1 rounded-xl px-3 text-sm"
             />
           </div>
 
@@ -373,7 +374,7 @@ export default function ReportsPage() {
                 end_date: '',
               })
             }
-            className="h-10 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-40"
+            className="dvs-btn-secondary h-10 rounded-full px-4 text-sm font-medium"
           >
             Reset Filters
           </button>
@@ -381,7 +382,7 @@ export default function ReportsPage() {
       </div>
 
       {/* Report Tabs */}
-      <div className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[#E5EAE8] bg-white p-1.5 shadow-xs">
+      <div className="dvs-card inline-flex flex-wrap gap-1 rounded-full border border-[#EAECEF] bg-white p-1">
         {[
           { key: 'packets', label: 'Packet-wise Upload Status' },
           { key: 'examiners', label: 'Examiner-wise Allocation' },
@@ -392,10 +393,10 @@ export default function ReportsPage() {
             key={t.key}
             type="button"
             onClick={() => setReportTab(t.key)}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+            className={`rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${
               reportTab === t.key
-                ? 'bg-[#0F766E] text-white shadow-xs'
-                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                ? 'dvs-btn-primary'
+                : 'text-[#5E6472] hover:bg-[#F5F6FB] hover:text-[#12131A]'
             }`}
           >
             {t.label}

@@ -9,8 +9,15 @@ export default function ConfirmModal({
   confirmLabel = 'Confirm',
   cancelLabel = 'Cancel',
   danger = false,
+  warning = false,
   loading = false,
 }) {
+  const confirmVariant = danger
+    ? 'dvs-btn-delete'
+    : warning
+    ? 'dvs-btn-warning'
+    : 'dvs-btn-primary';
+
   return (
     <Modal
       open={open}
@@ -23,7 +30,7 @@ export default function ConfirmModal({
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+            className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
           >
             {cancelLabel}
           </button>
@@ -31,18 +38,14 @@ export default function ConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50 ${
-              danger
-                ? 'bg-rose-600 hover:bg-rose-700'
-                : 'bg-[#1C222B] hover:bg-slate-800'
-            }`}
+            className={`rounded-full px-5 py-2 text-sm font-semibold ${confirmVariant}`}
           >
             {loading ? 'Processing...' : confirmLabel}
           </button>
         </>
       }
     >
-      <p className="text-sm leading-relaxed text-slate-600">{message}</p>
+      <p className="text-sm leading-relaxed text-[#4A5060]">{message}</p>
     </Modal>
   );
 }

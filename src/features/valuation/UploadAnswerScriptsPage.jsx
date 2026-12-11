@@ -294,13 +294,13 @@ export default function UploadAnswerScriptsPage() {
       label: 'Register Number',
       sortable: true,
       sortKey: 'student__register_number',
-      render: (r) => <span className="font-semibold text-slate-900">{r.register_number}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.register_number}</span>,
     },
     { key: 'filename', label: 'Filename' },
     {
       key: 'file_size_bytes',
       label: 'Size',
-      render: (r) => <span className="text-xs text-slate-500">{formatBytes(r.file_size_bytes)}</span>,
+      render: (r) => <span className="text-xs text-[#646A7B]">{formatBytes(r.file_size_bytes)}</span>,
     },
     {
       key: 'is_assigned',
@@ -348,16 +348,16 @@ export default function UploadAnswerScriptsPage() {
                 toast.error(extractApiError(err, 'Unable to open answer script PDF in a new tab.'));
               }
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
             View PDF
           </button>
           {!r.is_assigned && r.evaluation_status !== 'SUBMITTED' && (
             <button
               type="button"
               onClick={() => setDeleteTarget(r)}
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 hover:bg-rose-100"
+              className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
             >
               <TrashIcon className="h-3.5 w-3.5" />
               Delete
@@ -371,6 +371,7 @@ export default function UploadAnswerScriptsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={UploadCloudIcon}
         title="Upload Answer Scripts"
         subtitle="Select a packet to auto-populate course details, validate PDFs in memory, and upload individually or in bulk."
       />
@@ -386,13 +387,13 @@ export default function UploadAnswerScriptsPage() {
       )}
 
       {/* Packet Selection & Auto-Populated Read-Only Details */}
-      <div className="rounded-2xl border border-[#E5EAE8] bg-white p-6 shadow-xs">
+      <div className="dvs-card rounded-[20px] border border-[#EAECEF] bg-white p-6">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-          <h2 className="text-sm font-bold tracking-wide text-slate-800 uppercase">
+          <h2 className="text-sm font-bold tracking-wide text-[#12131A] uppercase">
             1. Packet Selection & Details
           </h2>
           {packetDetail && (
-            <span className="text-xs font-semibold text-[#0F766E] tabular-nums">
+            <span className="text-xs font-semibold text-[#3E38F5] tabular-nums">
               {packetDetail.uploaded_count} of {packetDetail.number_of_answer_scripts} uploaded ({progressPct}%)
             </span>
           )}
@@ -400,8 +401,8 @@ export default function UploadAnswerScriptsPage() {
 
         <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-700">
-              Packet Number <span className="text-rose-600">*</span>
+            <label className="mb-1.5 block text-xs font-semibold text-[#373D4D]">
+              Packet Number <span className="text-[#E11D48]">*</span>
             </label>
             <SearchableSelect
               placeholder="Select Packet Number..."
@@ -418,7 +419,7 @@ export default function UploadAnswerScriptsPage() {
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+            <label className="mb-1.5 block text-xs font-semibold text-[#646A7B]">
               Course Code (Auto-filled)
             </label>
             <input
@@ -426,12 +427,12 @@ export default function UploadAnswerScriptsPage() {
               readOnly
               value={loadingPacket ? 'Loading...' : packetDetail?.course_code || ''}
               placeholder="Auto-populated"
-              className="h-10 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-700 outline-none"
+              className="h-10 w-full cursor-not-allowed rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-sm font-semibold text-[#12131A] outline-none placeholder:text-[#9298AA]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+            <label className="mb-1.5 block text-xs font-semibold text-[#646A7B]">
               Course Title (Auto-filled)
             </label>
             <input
@@ -439,12 +440,12 @@ export default function UploadAnswerScriptsPage() {
               readOnly
               value={loadingPacket ? 'Loading...' : packetDetail?.course_title || ''}
               placeholder="Auto-populated"
-              className="h-10 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none"
+              className="h-10 w-full cursor-not-allowed rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-sm text-[#495060] outline-none placeholder:text-[#9298AA]"
             />
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-slate-500">
+            <label className="mb-1.5 block text-xs font-semibold text-[#646A7B]">
               Number of Scripts to Upload (Auto-filled)
             </label>
             <input
@@ -458,16 +459,16 @@ export default function UploadAnswerScriptsPage() {
                   : ''
               }
               placeholder="Auto-populated"
-              className="h-10 w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-700 outline-none"
+              className="h-10 w-full cursor-not-allowed rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-sm font-medium text-[#495060] outline-none placeholder:text-[#9298AA]"
             />
           </div>
         </div>
 
         {packetDetail && (
-          <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="mt-4 space-y-3 border-t border-[#ECEEF4] pt-4">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6E9F2]">
               <div
-                className="h-full rounded-full bg-[#0F766E] transition-all duration-300"
+                className="h-full rounded-full bg-[#3E38F5] transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -487,7 +488,7 @@ export default function UploadAnswerScriptsPage() {
                 }
               />
               {missingStudents.length > 0 && (
-                <span className="text-amber-800">
+                <span className="text-[#B45309]">
                   Missing scripts ({missingStudents.length}):{' '}
                   <span className="font-semibold">
                     {missingStudents.map((s) => s.register_number).join(', ')}
@@ -501,16 +502,16 @@ export default function UploadAnswerScriptsPage() {
 
       {/* Interactive PDF Drag & Drop + Validation Preview */}
       {packetDetail && (
-        <div className="space-y-5 rounded-2xl border border-[#E5EAE8] bg-white p-6 shadow-xs">
-          <div className="flex flex-col justify-between gap-4 border-b border-slate-100 pb-4 sm:flex-row sm:items-center">
+        <div className="dvs-card space-y-5 rounded-[20px] border border-[#EAECEF] bg-white p-6">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#ECEEF4] pb-4 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-bold text-slate-900">2. Upload Answer Script PDFs</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-base font-bold text-[#12131A]">2. Upload Answer Script PDFs</h2>
+              <p className="text-xs text-[#646A7B]">
                 Each PDF filename must match the student&apos;s Register Number (e.g.{' '}
-                <code className="rounded bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700">24CS001.pdf</code>).
+                <code className="rounded border border-[#EAECEF] bg-[#F5F6FB] px-1.5 py-0.5 font-medium text-[#12131A]">24CS001.pdf</code>).
               </p>
             </div>
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1">
+            <div className="inline-flex rounded-full border border-[#EAECEF] bg-[#F4F5FA] p-1">
               {[
                 { key: 'BULK', label: 'Bulk Upload (All PDFs)' },
                 { key: 'INDIVIDUAL', label: 'Individual Student Upload' },
@@ -524,10 +525,10 @@ export default function UploadAnswerScriptsPage() {
                     setPreviewData(null);
                     setSelectedStudentId('');
                   }}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
                     uploadMode === m.key
-                      ? 'bg-[#0F766E] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'dvs-btn-primary'
+                      : 'text-[#5E6472] hover:bg-white hover:text-[#12131A]'
                   }`}
                 >
                   {m.label}
@@ -538,7 +539,7 @@ export default function UploadAnswerScriptsPage() {
 
           {uploadMode === 'INDIVIDUAL' && (
             <div className="max-w-md">
-              <label className="mb-1.5 block text-xs font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-semibold text-[#373D4D]">
                 Target Student (Optional — enforces exact filename match)
               </label>
               <SearchableSelect
@@ -569,21 +570,21 @@ export default function UploadAnswerScriptsPage() {
             onDrop={handleDrop}
             className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-9 text-center transition-all ${
               dragActive
-                ? 'border-[#0F766E] bg-teal-50/75 ring-4 ring-teal-500/10'
-                : 'border-slate-300 bg-slate-50/70 hover:border-[#0F766E] hover:bg-teal-50/30'
+                ? 'border-[#3E38F5] bg-[#EEF2FF] ring-4 ring-[#3E38F5]/12'
+                : 'border-[#D5DBE9] bg-[#F7F8FC] hover:border-[#3E38F5] hover:bg-[#F3F5FF]'
             }`}
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-100/80 text-[#0F766E]">
+            <div className="dvs-icon-frame flex h-12 w-12 items-center justify-center rounded-2xl text-[#3E38F5]">
               <UploadCloudIcon className="h-6 w-6" />
             </div>
-            <p className="mt-3 text-sm font-semibold text-slate-900">
+            <p className="mt-3 text-sm font-semibold text-[#12131A]">
               {selectedFiles.length > 0
                 ? `${selectedFiles.length} PDF file(s) selected for preview`
                 : uploadMode === 'BULK'
                 ? 'Drag & drop all PDF answer scripts here, or click to browse'
                 : 'Drag & drop student PDF script here, or click to browse'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#646A7B]">
               Files are validated in memory before any database or storage write occurs.
             </p>
             <input
@@ -600,18 +601,18 @@ export default function UploadAnswerScriptsPage() {
 
           {/* Progress Bar */}
           {(previewing || uploading) && (
-            <div className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-3.5">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+            <div className="space-y-1.5 rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-4">
+              <div className="flex items-center justify-between text-xs font-medium text-[#373D4D]">
                 <span>
                   {previewing
                     ? 'Validating PDF headers, register numbers, and packet membership...'
                     : 'Uploading validated PDF answer scripts to secure storage...'}
                 </span>
-                <span className="tabular-nums">{uploadPercent}%</span>
+                <span className="tabular-nums text-[#12131A]">{uploadPercent}%</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6E9F2]">
                 <div
-                  className="h-full rounded-full bg-[#0F766E] transition-all duration-200"
+                  className="h-full rounded-full bg-[#3E38F5] transition-all duration-200"
                   style={{ width: `${uploadPercent}%` }}
                 />
               </div>
@@ -630,7 +631,7 @@ export default function UploadAnswerScriptsPage() {
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+                <div className="inline-flex rounded-full border border-[#EAECEF] bg-[#F4F5FA] p-1 text-xs">
                   {[
                     { key: 'ALL', label: `All (${previewData.total_files})` },
                     { key: 'VALID', label: `Valid (${previewData.valid_count})` },
@@ -640,10 +641,10 @@ export default function UploadAnswerScriptsPage() {
                       key={pill.key}
                       type="button"
                       onClick={() => setPreviewFilter(pill.key)}
-                      className={`rounded-lg px-3 py-1 font-semibold transition ${
+                      className={`rounded-full px-3.5 py-1 font-semibold transition ${
                         previewFilter === pill.key
-                          ? 'bg-white text-slate-900 shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-white text-[#12131A] shadow-xs'
+                          : 'text-[#646A7B] hover:text-[#12131A]'
                       }`}
                     >
                       {pill.label}
@@ -659,7 +660,7 @@ export default function UploadAnswerScriptsPage() {
                       setPreviewData(null);
                     }}
                     disabled={uploading}
-                    className="h-10 rounded-xl border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                    className="dvs-btn-secondary h-10 rounded-full px-5 text-sm font-medium"
                   >
                     Clear Selection
                   </button>
@@ -667,7 +668,7 @@ export default function UploadAnswerScriptsPage() {
                     type="button"
                     onClick={handleConfirmClick}
                     disabled={uploading || previewData.valid_count === 0}
-                    className="h-10 rounded-xl bg-[#182026] px-5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="dvs-btn-primary h-10 rounded-full px-5 text-sm font-semibold"
                   >
                     {uploading
                       ? 'Uploading...'
@@ -676,51 +677,51 @@ export default function UploadAnswerScriptsPage() {
                 </div>
               </div>
 
-              <div className="overflow-x-auto rounded-xl border border-slate-200">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-                  <thead className="bg-slate-50">
+              <div className="overflow-x-auto rounded-2xl border border-[#EAECEF]">
+                <table className="min-w-full divide-y divide-[#ECEEF4] text-left text-xs">
+                  <thead className="bg-[#F7F8FC]">
                     <tr>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">
                         Register Number
                       </th>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">Filename</th>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">Filename</th>
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">
                         Packet Number
                       </th>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">
                         Course Code
                       </th>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">
                         Course Title
                       </th>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">
                         Validation Status
                       </th>
-                      <th className="px-4 py-3 font-semibold text-slate-600 uppercase">
+                      <th className="px-4 py-3 font-semibold text-[#646A7B] uppercase">
                         Error Message
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
+                  <tbody className="divide-y divide-[#F1F3F8] bg-white">
                     {filteredPreviewRows.map((row) => (
                       <tr
                         key={`${row.file_index}-${row.filename}`}
-                        className={row.is_valid ? 'bg-white' : 'bg-rose-50/55'}
+                        className={row.is_valid ? 'bg-white' : 'bg-[#FFF5F6]'}
                       >
-                        <td className="px-4 py-2.5 font-semibold text-slate-900">
+                        <td className="px-4 py-2.5 font-semibold text-[#12131A]">
                           {row.register_number}
                         </td>
-                        <td className="px-4 py-2.5 font-medium text-slate-700">{row.filename}</td>
-                        <td className="px-4 py-2.5 text-slate-700">{row.packet_number}</td>
-                        <td className="px-4 py-2.5 text-slate-700">{row.course_code}</td>
-                        <td className="px-4 py-2.5 text-slate-700">{row.course_title}</td>
+                        <td className="px-4 py-2.5 font-medium text-[#2A3040]">{row.filename}</td>
+                        <td className="px-4 py-2.5 text-[#525866]">{row.packet_number}</td>
+                        <td className="px-4 py-2.5 text-[#525866]">{row.course_code}</td>
+                        <td className="px-4 py-2.5 text-[#525866]">{row.course_title}</td>
                         <td className="px-4 py-2.5">
                           <StatusBadge
                             label={row.validation_status}
                             tone={row.is_valid ? 'emerald' : 'rose'}
                           />
                         </td>
-                        <td className="px-4 py-2.5 text-rose-700">
+                        <td className={`px-4 py-2.5 ${row.error_message ? 'text-[#BE123C]' : 'text-[#047857]'}`}>
                           {row.error_message || 'Ready to upload'}
                         </td>
                       </tr>
@@ -737,8 +738,8 @@ export default function UploadAnswerScriptsPage() {
       {selectedPacketId && (
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <DocumentTextIcon className="h-5 w-5 text-[#0F766E]" />
-            <h2 className="text-base font-bold text-slate-900">
+            <DocumentTextIcon className="h-5 w-5 text-[#3E38F5]" />
+            <h2 className="text-base font-bold text-[#12131A]">
               Uploaded Answer Scripts ({uploadedScripts.length})
             </h2>
           </div>
@@ -757,7 +758,7 @@ export default function UploadAnswerScriptsPage() {
               <button
                 type="button"
                 onClick={() => setBulkDeleteOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-rose-700"
+                className="dvs-btn-delete inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold"
               >
                 <TrashIcon className="h-3.5 w-3.5" />
                 Delete Selected

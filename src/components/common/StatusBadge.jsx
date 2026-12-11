@@ -1,9 +1,12 @@
 const TONES = {
-  emerald: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  amber: 'border-amber-200 bg-amber-50 text-amber-800',
-  rose: 'border-rose-200 bg-rose-50 text-rose-800',
-  slate: 'border-slate-200 bg-slate-100 text-slate-700',
-  teal: 'border-teal-200 bg-teal-50 text-teal-800',
+  emerald: 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]',
+  amber: 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]',
+  rose: 'border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]',
+  slate: 'border-[#E2E6F0] bg-[#F4F6FA] text-[#475569]',
+  teal: 'border-[#DCE3FF] bg-[#EEF2FF] text-[#3E38F5]',
+  navy: 'border-[#DCE3FF] bg-[#EEF2FF] text-[#3E38F5]',
+  sage: 'border-[#DCE3FF] bg-[#EEF2FF] text-[#3E38F5]',
+  indigo: 'border-[#DCE3FF] bg-[#EEF2FF] text-[#3E38F5]',
 };
 
 export default function StatusBadge({ label, tone = 'slate' }) {

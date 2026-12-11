@@ -8,6 +8,7 @@ import DashboardPage from '../features/dashboard/DashboardPage';
 import ReportsPage from '../features/reports/ReportsPage';
 import AssignAnswerScriptsPage from '../features/valuation/AssignAnswerScriptsPage';
 import ExaminerQuestionPapersPage from '../features/valuation/ExaminerQuestionPapersPage';
+import ExaminerScriptEvaluatePage from '../features/valuation/ExaminerScriptEvaluatePage';
 import ExaminerScriptsPage from '../features/valuation/ExaminerScriptsPage';
 import PacketManagementPage from '../features/valuation/PacketManagementPage';
 import QuestionPaperManagementPage from '../features/valuation/QuestionPaperManagementPage';
@@ -17,7 +18,7 @@ import MainLayout from '../layouts/MainLayout';
 
 function FullScreenSpinner() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F8FAFB] text-sm font-medium text-slate-600">
+    <div className="dvs-hero-canvas flex min-h-screen items-center justify-center text-sm font-medium text-[#3E38F5]">
       Loading Digital Valuation System...
     </div>
   );
@@ -175,6 +176,15 @@ export default function AppRoutes() {
           }
         />
       </Route>
+
+      <Route
+        path="/examiner/scripts/:scriptId/evaluate"
+        element={
+          <RequireAuth allowedRoles={['EXAMINER', 'ADMIN']}>
+            <ExaminerScriptEvaluatePage />
+          </RequireAuth>
+        }
+      />
 
       <Route path="*" element={<RoleHomeRedirect />} />
     </Routes>

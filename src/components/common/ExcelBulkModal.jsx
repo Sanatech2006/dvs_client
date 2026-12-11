@@ -146,7 +146,7 @@ export default function ExcelBulkModal({
               type="button"
               onClick={handleClose}
               disabled={importing}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               {importResult ? 'Done' : 'Cancel'}
             </button>
@@ -155,7 +155,7 @@ export default function ExcelBulkModal({
                 type="button"
                 onClick={handleConfirmClick}
                 disabled={importing || previewData.valid_count === 0}
-                className="rounded-xl bg-[#182026] px-5 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="dvs-btn-primary rounded-full px-5 py-2 text-sm font-semibold"
               >
                 {importing
                   ? 'Importing...'
@@ -167,21 +167,24 @@ export default function ExcelBulkModal({
       >
         <div className="space-y-5">
           {/* Template & Instructions Strip */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-teal-200/80 bg-teal-50/50 p-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#DCE3FF] bg-[#F3F5FF] p-4 sm:flex-row sm:items-center">
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-teal-950">
+              <p className="text-sm font-semibold text-[#12131A]">
                 1. Download Official Excel Template (.xlsx)
               </p>
-              <p className="text-xs text-teal-900/75">
-                Columns: <span className="font-medium text-teal-950">{columns.map((c) => c.key).join(', ')}</span>
+              <p className="text-xs text-[#646A7B]">
+                Columns:{' '}
+                <span className="font-medium text-[#12131A]">
+                  {columns.map((c) => c.key).join(', ')}
+                </span>
               </p>
             </div>
             <button
               type="button"
               onClick={onDownloadTemplate}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-[#0F766E] bg-white px-3.5 py-2 text-xs font-semibold text-[#0F766E] transition hover:bg-teal-50"
+              className="dvs-btn-secondary inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold"
             >
-              <DownloadIcon className="h-4 w-4" />
+              <DownloadIcon className="h-4 w-4 text-[#3E38F5]" />
               Download Template
             </button>
           </div>
@@ -200,19 +203,19 @@ export default function ExcelBulkModal({
               onDrop={handleDrop}
               className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-8 text-center transition-all ${
                 dragActive
-                  ? 'border-[#0F766E] bg-teal-50/70 ring-4 ring-teal-500/10'
-                  : 'border-slate-300 bg-slate-50/60 hover:border-[#0F766E] hover:bg-teal-50/25'
+                  ? 'border-[#3E38F5] bg-[#EEF2FF] ring-4 ring-[#3E38F5]/12'
+                  : 'border-[#D5DBE9] bg-[#F7F8FC] hover:border-[#3E38F5] hover:bg-[#F3F5FF]'
               }`}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-100/80 text-[#0F766E]">
+              <div className="dvs-icon-frame flex h-12 w-12 items-center justify-center rounded-2xl">
                 <UploadCloudIcon className="h-6 w-6" />
               </div>
-              <p className="mt-3 text-sm font-semibold text-slate-900">
+              <p className="mt-3 text-sm font-semibold text-[#12131A]">
                 {selectedFile
                   ? `${selectedFile.name} (${formatBytes(selectedFile.size)})`
                   : 'Drag & drop your Excel file here, or click to browse'}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-[#646A7B]">
                 Only .xlsx spreadsheets are accepted. Rows are validated and previewed before saving.
               </p>
               <input
@@ -230,18 +233,18 @@ export default function ExcelBulkModal({
 
           {/* Upload Progress Bar */}
           {(loadingPreview || importing) && (
-            <div className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-3.5">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+            <div className="space-y-1.5 rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-3.5">
+              <div className="flex items-center justify-between text-xs font-medium text-[#333747]">
                 <span>
                   {loadingPreview
                     ? 'Parsing and validating Excel rows...'
                     : 'Importing validated records into database...'}
                 </span>
-                <span className="tabular-nums">{uploadPercent}%</span>
+                <span className="tabular-nums text-[#12131A]">{uploadPercent}%</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E6E9F2]">
                 <div
-                  className="h-full rounded-full bg-[#0F766E] transition-all duration-200"
+                  className="h-full rounded-full bg-[#3E38F5] transition-all duration-200"
                   style={{ width: `${uploadPercent}%` }}
                 />
               </div>
@@ -266,39 +269,39 @@ export default function ExcelBulkModal({
                 message={`Processed ${importResult.total_rows} row(s): ${importResult.imported_count} imported successfully, ${importResult.rejected_count} rejected.`}
               />
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-center">
-                  <p className="text-xs font-medium text-slate-500">Total Rows</p>
-                  <p className="mt-1 text-xl font-bold text-slate-900 tabular-nums">
+                <div className="rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-3.5 text-center">
+                  <p className="text-xs font-medium text-[#646A7B]">Total Rows</p>
+                  <p className="mt-1 text-xl font-bold text-[#12131A] tabular-nums">
                     {importResult.total_rows}
                   </p>
                 </div>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-center">
-                  <p className="text-xs font-medium text-emerald-700">Successfully Imported</p>
-                  <p className="mt-1 text-xl font-bold text-emerald-800 tabular-nums">
+                <div className="rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-3.5 text-center">
+                  <p className="text-xs font-medium text-[#047857]">Successfully Imported</p>
+                  <p className="mt-1 text-xl font-bold text-[#065F46] tabular-nums">
                     {importResult.imported_count}
                   </p>
                 </div>
-                <div className="rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-center">
-                  <p className="text-xs font-medium text-rose-700">Rejected</p>
-                  <p className="mt-1 text-xl font-bold text-rose-800 tabular-nums">
+                <div className="rounded-2xl border border-[#FECDD3] bg-[#FFF1F2] p-3.5 text-center">
+                  <p className="text-xs font-medium text-[#BE123C]">Rejected</p>
+                  <p className="mt-1 text-xl font-bold text-[#9F1239] tabular-nums">
                     {importResult.rejected_count}
                   </p>
                 </div>
               </div>
 
               {importResult.rejected_records?.length > 0 && (
-                <div className="overflow-hidden rounded-xl border border-rose-200">
-                  <div className="bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-900">
+                <div className="overflow-hidden rounded-2xl border border-[#FECDD3]">
+                  <div className="bg-[#FFF1F2] px-4 py-2 text-xs font-semibold text-[#BE123C]">
                     Rejected Rows Details
                   </div>
-                  <div className="max-h-56 divide-y divide-rose-100 overflow-y-auto bg-white">
+                  <div className="max-h-56 divide-y divide-[#FFE4E6] overflow-y-auto bg-white">
                     {importResult.rejected_records.map((rec) => (
                       <div
                         key={rec.row_number}
                         className="flex items-start justify-between gap-4 px-4 py-2.5 text-xs"
                       >
-                        <span className="font-semibold text-slate-700">Row {rec.row_number}</span>
-                        <span className="flex-1 text-rose-700">{rec.errors?.join(' ')}</span>
+                        <span className="font-semibold text-[#12131A]">Row {rec.row_number}</span>
+                        <span className="flex-1 text-[#BE123C]">{rec.errors?.join(' ')}</span>
                       </div>
                     ))}
                   </div>
@@ -311,7 +314,7 @@ export default function ExcelBulkModal({
           {previewData && !importResult && (
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-xs">
+                <div className="inline-flex rounded-full border border-[#EAECEF] bg-[#F4F5FA] p-1 text-xs">
                   {[
                     { key: 'ALL', label: `All (${previewData.total_rows})` },
                     { key: 'VALID', label: `Valid (${previewData.valid_count})` },
@@ -321,10 +324,10 @@ export default function ExcelBulkModal({
                       key={pill.key}
                       type="button"
                       onClick={() => setPreviewFilter(pill.key)}
-                      className={`rounded-lg px-3 py-1 font-semibold transition ${
+                      className={`rounded-full px-3.5 py-1 font-semibold transition ${
                         previewFilter === pill.key
-                          ? 'bg-white text-slate-900 shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          ? 'bg-[#3E38F5] text-white shadow-xs'
+                          : 'text-[#646A7B] hover:text-[#12131A]'
                       }`}
                     >
                       {pill.label}
@@ -332,36 +335,36 @@ export default function ExcelBulkModal({
                   ))}
                 </div>
 
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#646A7B]">
                   Invalid or duplicate rows are highlighted and will be skipped automatically.
                 </p>
               </div>
 
-              <div className="max-h-80 overflow-auto rounded-xl border border-slate-200">
-                <table className="min-w-full divide-y divide-slate-200 text-left text-xs">
-                  <thead className="sticky top-0 bg-slate-50">
+              <div className="max-h-80 overflow-auto rounded-2xl border border-[#EAECEF]">
+                <table className="min-w-full divide-y divide-[#ECEEF4] text-left text-xs">
+                  <thead className="sticky top-0 bg-[#F7F8FC]">
                     <tr>
-                      <th className="px-3 py-2.5 font-semibold text-slate-600 uppercase">Row</th>
+                      <th className="px-3 py-2.5 font-semibold text-[#646A7B] uppercase">Row</th>
                       {columns.map((c) => (
-                        <th key={c.key} className="px-3 py-2.5 font-semibold text-slate-600 uppercase">
+                        <th key={c.key} className="px-3 py-2.5 font-semibold text-[#646A7B] uppercase">
                           {c.label}
                         </th>
                       ))}
-                      <th className="px-3 py-2.5 font-semibold text-slate-600 uppercase">Status</th>
-                      <th className="px-3 py-2.5 font-semibold text-slate-600 uppercase">
+                      <th className="px-3 py-2.5 font-semibold text-[#646A7B] uppercase">Status</th>
+                      <th className="px-3 py-2.5 font-semibold text-[#646A7B] uppercase">
                         Validation Message
                       </th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white">
+                  <tbody className="divide-y divide-[#F1F3F8] bg-white">
                     {filteredRows.map((row) => (
                       <tr
                         key={row.row_number}
-                        className={row.is_valid ? 'bg-white' : 'bg-rose-50/55'}
+                        className={row.is_valid ? 'bg-white' : 'bg-[#FFF5F6]'}
                       >
-                        <td className="px-3 py-2 font-medium text-slate-500 tabular-nums">{row.row_number}</td>
+                        <td className="px-3 py-2 font-medium text-[#646A7B] tabular-nums">{row.row_number}</td>
                         {columns.map((c) => (
-                          <td key={c.key} className="px-3 py-2 text-slate-800">
+                          <td key={c.key} className="px-3 py-2 text-[#12131A]">
                             {row.data?.[c.key] ?? '—'}
                           </td>
                         ))}
@@ -371,7 +374,7 @@ export default function ExcelBulkModal({
                             tone={row.is_valid ? 'emerald' : 'rose'}
                           />
                         </td>
-                        <td className="px-3 py-2 text-rose-700">
+                        <td className={`px-3 py-2 ${row.errors?.length ? 'text-[#BE123C]' : 'text-[#047857]'}`}>
                           {row.errors?.length ? row.errors.join(' ') : 'Ready to import'}
                         </td>
                       </tr>

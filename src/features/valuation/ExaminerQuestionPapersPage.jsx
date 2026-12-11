@@ -7,7 +7,7 @@ import {
 } from '../../api/valuation';
 import AlertBanner from '../../components/common/AlertBanner';
 import DataTable from '../../components/common/DataTable';
-import { DownloadIcon, EyeIcon, SearchIcon } from '../../components/common/Icons';
+import { BookOpenIcon, DownloadIcon, EyeIcon, SearchIcon } from '../../components/common/Icons';
 import PageHeader from '../../components/common/PageHeader';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useToast } from '../../context/ToastContext';
@@ -99,7 +99,7 @@ export default function ExaminerQuestionPapersPage() {
       return (
         <div className="space-y-1">
           <StatusBadge label="Not Uploaded" tone="amber" />
-          <p className="text-[11px] text-slate-400">Not uploaded by admin yet</p>
+          <p className="text-[11px] text-[#646A7B]">Not uploaded by admin yet</p>
         </div>
       );
     }
@@ -108,18 +108,18 @@ export default function ExaminerQuestionPapersPage() {
       <div className="space-y-1.5">
         <div className="flex items-center gap-2">
           <StatusBadge label="Available" tone="emerald" />
-          <span className="text-[11px] text-slate-500 tabular-nums">
+          <span className="text-[11px] text-[#646A7B] tabular-nums">
             {formatBytes(docMeta.file_size_bytes)}
           </span>
         </div>
-        <p className="max-w-[220px] truncate text-xs font-medium text-slate-800" title={docMeta.filename}>
+        <p className="max-w-[220px] truncate text-xs font-medium text-[#12131A]" title={docMeta.filename}>
           {docMeta.filename}
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={() => openPreview(row, docType)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#182026] px-2.5 py-1 text-xs font-semibold text-white transition hover:bg-slate-800"
+            className="dvs-btn-primary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
           >
             <EyeIcon className="h-3.5 w-3.5" />
             View
@@ -127,9 +127,9 @@ export default function ExaminerQuestionPapersPage() {
           <button
             type="button"
             onClick={() => handleDownload(row, docType)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <DownloadIcon className="h-3.5 w-3.5 text-[#0F766E]" />
+            <DownloadIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
             Download
           </button>
         </div>
@@ -143,9 +143,9 @@ export default function ExaminerQuestionPapersPage() {
       label: 'Course Code',
       render: (r) => (
         <div>
-          <p className="font-semibold text-slate-900">{r.course_code}</p>
+          <p className="font-semibold text-[#12131A]">{r.course_code}</p>
           {(r.year != null || r.semester != null) && (
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-[#646A7B]">
               {[r.year != null ? `Year ${r.year}` : null, r.semester != null ? `Sem ${r.semester}` : null]
                 .filter(Boolean)
                 .join(' • ')}
@@ -165,11 +165,11 @@ export default function ExaminerQuestionPapersPage() {
       label: 'Assigned Scripts',
       render: (r) => (
         <div>
-          <span className="font-semibold text-slate-800 tabular-nums">
+          <span className="font-semibold text-[#12131A] tabular-nums">
             {r.assigned_scripts_count ?? 0}
           </span>
           {r.packet_numbers?.length > 0 && (
-            <p className="text-[11px] text-slate-500">{r.packet_numbers.join(', ')}</p>
+            <p className="text-[11px] text-[#646A7B]">{r.packet_numbers.join(', ')}</p>
           )}
         </div>
       ),
@@ -189,6 +189,7 @@ export default function ExaminerQuestionPapersPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={BookOpenIcon}
         title="Question Papers & Answer Keys"
         subtitle={
           examiner?.staff_id
@@ -214,21 +215,21 @@ export default function ExaminerQuestionPapersPage() {
       )}
 
       {/* Search & Availability Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+      <div className="dvs-card flex flex-col gap-3 rounded-[20px] border border-[#EAECEF] bg-white p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by Course Code, Course Title, or Department..."
-            className="h-10 w-full rounded-xl border border-slate-300 bg-white pr-3.5 pl-10 text-sm outline-none focus:border-[#0F766E]"
+            className="dvs-input h-10 w-full rounded-xl pr-3.5 pl-10 text-sm"
           />
         </div>
         <select
           value={availabilityFilter}
           onChange={(e) => setAvailabilityFilter(e.target.value)}
-          className="h-10 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#0F766E]"
+          className="dvs-input h-10 rounded-xl px-3 py-2 text-sm"
         >
           <option value="">All Assigned Courses</option>
           <option value="READY">Both Files Available</option>

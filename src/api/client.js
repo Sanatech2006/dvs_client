@@ -147,7 +147,8 @@ export async function openPdfInNewTab(fetchBlobUrl, { title = 'PDF Document' } =
       if (previewTab.document.body) {
         previewTab.document.body.style.fontFamily = 'system-ui, -apple-system, sans-serif';
         previewTab.document.body.style.padding = '32px';
-        previewTab.document.body.style.color = '#334155';
+        previewTab.document.body.style.backgroundColor = '#F5F6FB';
+        previewTab.document.body.style.color = '#12131A';
         previewTab.document.body.style.fontSize = '14px';
         previewTab.document.body.textContent = 'Loading PDF document...';
       }

@@ -4,6 +4,7 @@ import {
   AcademicCapIcon,
   ArchiveBoxIcon,
   BookOpenIcon,
+  BrandSignalIcon,
   ChartBarIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -45,25 +46,33 @@ export default function MainLayout() {
   const isAdmin = user?.role === 'ADMIN' || user?.is_superuser;
   const navItems = isAdmin ? ADMIN_NAV : EXAMINER_NAV;
   const activeItem = navItems.find((item) => location.pathname.startsWith(item.to));
+  const displayName = user?.staff_name || user?.username || 'User';
+  const initials = displayName
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase() || 'U';
 
   const renderSidebar = (isMobile = false) => {
     const isCompact = !isMobile && collapsed;
 
     return (
       <div className="flex h-full flex-col justify-between bg-white">
-        <div>
+        <div className="flex min-h-0 flex-1 flex-col">
           {/* Top Brand + Collapse Button */}
-          <div className="flex h-16 items-center justify-between border-b border-slate-100 px-3.5">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-[#EAECEF] px-4">
             <div className={`flex items-center gap-3 overflow-hidden ${isCompact ? 'mx-auto' : ''}`}>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0F766E] text-xs font-bold tracking-tight text-white shadow-xs">
-                DVS
+              <div className="dvs-brand-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-[0_6px_14px_-3px_rgba(62,56,245,0.45)]">
+                <BrandSignalIcon className="h-5 w-5" />
               </div>
               {!isCompact && (
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold tracking-tight text-slate-900">
+                  <p className="truncate text-sm font-bold tracking-tight text-[#12131A]">
                     {ENV.APP_NAME}
                   </p>
-                  <p className="text-[11px] font-medium text-slate-400">
+                  <p className="text-[11px] font-medium text-[#646A7B]">
                     {isAdmin ? 'Admin Console' : 'Examiner Portal'}
                   </p>
                 </div>
@@ -75,7 +84,7 @@ export default function MainLayout() {
                 type="button"
                 onClick={() => setCollapsed(true)}
                 title="Collapse sidebar"
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-[#7A8194] transition hover:bg-[#F4F5FA] hover:text-[#12131A]"
                 aria-label="Collapse sidebar"
               >
                 <ChevronLeftIcon className="h-4 w-4" />
@@ -84,12 +93,12 @@ export default function MainLayout() {
           </div>
 
           {!isMobile && isCompact && (
-            <div className="flex justify-center border-b border-slate-100 py-2">
+            <div className="flex justify-center border-b border-[#EAECEF] py-2">
               <button
                 type="button"
                 onClick={() => setCollapsed(false)}
                 title="Expand sidebar"
-                className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                className="rounded-lg p-1.5 text-[#7A8194] transition hover:bg-[#F4F5FA] hover:text-[#12131A]"
                 aria-label="Expand sidebar"
               >
                 <ChevronRightIcon className="h-4 w-4" />
@@ -98,9 +107,9 @@ export default function MainLayout() {
           )}
 
           {/* Navigation Items */}
-          <nav className="space-y-1 px-2.5 py-4">
+          <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
             {!isCompact && (
-              <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-wider text-[#9298AA] uppercase">
                 {isAdmin ? 'Workspace' : 'Evaluation'}
               </p>
             )}
@@ -113,23 +122,20 @@ export default function MainLayout() {
                   title={isCompact ? item.label : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
-                    `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150 ${
+                    `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] transition-all duration-150 ${
                       isCompact ? 'justify-center' : ''
                     } ${
                       isActive
-                        ? 'bg-teal-50/90 font-semibold text-[#0F766E] ring-1 ring-teal-200/80'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                        ? 'bg-[#EEF2FF] font-semibold text-[#3E38F5]'
+                        : 'font-medium text-[#5E6472] hover:bg-[#F6F7FB] hover:text-[#12131A]'
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      {isActive && !isCompact && (
-                        <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-[#0F766E]" />
-                      )}
                       <Icon
                         className={`h-[18px] w-[18px] shrink-0 transition-colors ${
-                          isActive ? 'text-[#0F766E]' : 'text-slate-400 group-hover:text-slate-700'
+                          isActive ? 'text-[#3E38F5]' : 'text-[#7A8194] group-hover:text-[#12131A]'
                         }`}
                       />
                       {!isCompact && <span className="leading-snug">{item.label}</span>}
@@ -142,42 +148,40 @@ export default function MainLayout() {
         </div>
 
         {/* Bottom User Profile & Sign Out */}
-        <div className="border-t border-slate-100 p-3">
+        <div className="shrink-0 border-t border-[#EAECEF] bg-[#FAFBFD] p-3">
           {isCompact ? (
             <button
               type="button"
               onClick={logout}
               title={`Sign Out (${user?.username})`}
-              className="flex h-10 w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+              className="dvs-btn-secondary flex h-10 w-full items-center justify-center rounded-full text-[#5E6472] hover:border-[#FECDD3] hover:bg-[#FFF1F2] hover:text-[#E11D48]"
               aria-label="Sign Out"
             >
               <LogoutIcon className="h-4 w-4" />
             </button>
           ) : (
-            <div className="rounded-xl border border-[#E5EAE8] bg-slate-50/70 p-3">
+            <div className="rounded-2xl border border-[#EAECEF] bg-white p-3 shadow-2xs">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-[#0F766E] uppercase">
-                    {(user?.staff_name || user?.username || 'U').slice(0, 2)}
+                  <div className="dvs-brand-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white uppercase">
+                    {initials}
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-slate-900">
-                      {user?.staff_name || user?.username}
-                    </p>
-                    <p className="truncate text-[11px] text-slate-500">
+                    <p className="truncate text-xs font-semibold text-[#12131A]">{displayName}</p>
+                    <p className="truncate text-[11px] text-[#646A7B]">
                       @{user?.username}
                       {user?.department_code ? ` • ${user.department_code}` : ''}
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-semibold text-teal-800 uppercase">
+                <span className="shrink-0 rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-2 py-0.5 text-[10px] font-semibold text-[#3E38F5] uppercase">
                   {user?.role}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={logout}
-                className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700"
+                className="dvs-btn-secondary mt-2.5 flex w-full items-center justify-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold"
               >
                 <LogoutIcon className="h-3.5 w-3.5" />
                 Sign Out
@@ -190,11 +194,11 @@ export default function MainLayout() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFB] text-slate-900 lg:flex">
+    <div className="min-h-screen bg-[#F5F6FB] text-[#12131A] lg:flex">
       {/* Desktop Collapsible Sidebar */}
       <aside
-        className={`hidden shrink-0 border-r border-[#E5EAE8] bg-white transition-[width] duration-200 ease-in-out lg:sticky lg:top-0 lg:block lg:h-screen ${
-          collapsed ? 'w-[74px]' : 'w-64'
+        className={`hidden shrink-0 border-r border-[#EAECEF] bg-white transition-[width] duration-200 ease-in-out lg:sticky lg:top-0 lg:block lg:h-screen ${
+          collapsed ? 'w-[76px]' : 'w-64'
         }`}
       >
         {renderSidebar(false)}
@@ -204,10 +208,10 @@ export default function MainLayout() {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#0F111A]/40 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] border-r border-[#E5EAE8] bg-white shadow-xl">
+          <aside className="relative z-10 w-64 max-w-[82vw] border-r border-[#EAECEF] bg-white shadow-2xl">
             {renderSidebar(true)}
           </aside>
         </div>
@@ -215,32 +219,46 @@ export default function MainLayout() {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 border-b border-[#E5EAE8] bg-white/90 backdrop-blur-md">
-          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 border-b border-[#EAECEF] bg-white/95 backdrop-blur-sm">
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileOpen(true)}
-                className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-50 lg:hidden"
+                className="dvs-btn-secondary rounded-xl p-2 lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </button>
-              <div className="flex items-center gap-2 text-sm">
-                <span className="font-medium text-slate-400">DVS</span>
-                <span className="text-slate-300">/</span>
-                <span className="font-semibold text-slate-900">
+              <div className="inline-flex min-w-0 items-center gap-2 rounded-full border border-[#EAECEF] bg-[#F5F6FB] px-3.5 py-1.5 text-xs sm:text-sm">
+                <span className="font-medium text-[#646A7B]">DVS</span>
+                <span className="text-[#CBD1E0]">/</span>
+                <span className="truncate font-semibold text-[#12131A]">
                   {activeItem?.label || 'Workspace'}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
-              <span className="hidden rounded-full border border-teal-200 bg-teal-50/70 px-3 py-1 text-xs font-medium text-[#0F766E] sm:inline-flex">
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="hidden rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#3E38F5] md:inline-flex">
                 {isAdmin ? 'Examination Control Center' : 'Examiner Workspace'}
               </span>
+
+              <div className="flex items-center gap-2.5 rounded-full border border-[#EAECEF] bg-[#FAFBFD] py-1 pr-3 pl-1.5">
+                <div className="dvs-brand-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white uppercase">
+                  {initials}
+                </div>
+                <div className="hidden leading-tight sm:block">
+                  <p className="max-w-[140px] truncate text-xs font-semibold text-[#12131A]">
+                    {displayName}
+                  </p>
+                  <p className="text-[10px] font-medium text-[#646A7B]">
+                    {isAdmin ? 'Administrator' : 'Examiner'}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </header>

@@ -24,14 +24,14 @@ export default function HomePage() {
   }, []);
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-semibold text-slate-900">{ENV.APP_NAME}</h1>
-      <p className="mt-2 text-sm text-slate-600">
+    <section className="dvs-card rounded-[20px] border border-[#EAECEF] bg-white p-8">
+      <h1 className="text-2xl font-bold tracking-tight text-[#12131A]">{ENV.APP_NAME}</h1>
+      <p className="mt-2 text-sm text-[#646A7B]">
         Frontend repository initialized and ready for feature implementation.
       </p>
       <div className="mt-6 flex items-center gap-3 text-sm">
-        <span className="font-medium text-slate-700">API Status:</span>
-        <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-800">
+        <span className="font-medium text-[#333747]">API Status:</span>
+        <span className="rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#3E38F5]">
           {apiStatus}
         </span>
       </div>

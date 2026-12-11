@@ -11,6 +11,7 @@ import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
 import DetailModal from '../../components/common/DetailModal';
 import {
+  DocumentDuplicateIcon,
   EyeIcon,
   PencilIcon,
   PlusIcon,
@@ -265,14 +266,14 @@ export default function TemplateManagementPage() {
       key: 'template_name',
       label: 'Template Name',
       sortable: true,
-      render: (r) => <span className="font-semibold text-slate-900">{r.template_name}</span>,
+      render: (r) => <span className="font-semibold text-[#12131A]">{r.template_name}</span>,
     },
     {
       key: 'total_marks',
       label: 'Total Marks',
       sortable: true,
       render: (r) => (
-        <span className="font-semibold text-slate-800 tabular-nums">
+        <span className="font-semibold text-[#3E38F5] tabular-nums">
           {formatWholeMark(r.total_marks)}
         </span>
       ),
@@ -288,7 +289,7 @@ export default function TemplateManagementPage() {
       sortable: true,
       sortKey: 'annotated_packets_count',
       render: (r) => (
-        <span className="font-semibold text-slate-700 tabular-nums">{r.packets_count ?? 0}</span>
+        <span className="font-semibold text-[#12131A] tabular-nums">{r.packets_count ?? 0}</span>
       ),
     },
     {
@@ -332,23 +333,23 @@ export default function TemplateManagementPage() {
                 ],
               })
             }
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <EyeIcon className="h-3.5 w-3.5 text-slate-500" />
+            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
             View
           </button>
           <button
             type="button"
             onClick={() => openEditTemplate(r)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
-            <PencilIcon className="h-3.5 w-3.5 text-slate-500" />
+            <PencilIcon className="h-3.5 w-3.5" />
             Edit
           </button>
           <button
             type="button"
             onClick={() => setDeleteConfirm(r)}
-            className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-medium text-rose-700 transition hover:bg-rose-100"
+            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
           >
             <TrashIcon className="h-3.5 w-3.5" />
             Delete
@@ -361,13 +362,14 @@ export default function TemplateManagementPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        icon={DocumentDuplicateIcon}
         title="Template Management"
         subtitle="Create, edit, and manage question marking templates and LOT / MOT / HOT question distributions."
         actions={
           <button
             type="button"
             onClick={openCreateTemplate}
-            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-[#182026] px-4 text-sm font-semibold whitespace-nowrap text-white transition hover:bg-slate-800"
+            className="dvs-btn-primary inline-flex h-10 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap"
           >
             <PlusIcon className="h-4 w-4 shrink-0" />
             Add Question Template
@@ -384,9 +386,9 @@ export default function TemplateManagementPage() {
       )}
 
       {/* Search & Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#E5EAE8] bg-white p-4 shadow-xs sm:flex-row sm:items-center">
+      <div className="dvs-card flex flex-col gap-3 rounded-[20px] border border-[#EAECEF] bg-white p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#7A8194]" />
           <input
             type="text"
             value={search}
@@ -395,7 +397,7 @@ export default function TemplateManagementPage() {
               setSearch(e.target.value);
             }}
             placeholder="Search by Template Name or Description..."
-            className="h-10 w-full rounded-xl border border-slate-300 pr-3.5 pl-10 text-sm outline-none focus:border-[#0F766E]"
+            className="dvs-input h-10 w-full rounded-xl pr-3.5 pl-10 text-sm"
           />
         </div>
         <select
@@ -404,7 +406,7 @@ export default function TemplateManagementPage() {
             setPage(1);
             setStatusFilter(e.target.value);
           }}
-          className="h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-700 outline-none focus:border-[#0F766E]"
+          className="dvs-input h-10 rounded-xl px-3 text-sm"
         >
           <option value="">All Statuses</option>
           <option value="true">Active Only</option>
@@ -419,7 +421,7 @@ export default function TemplateManagementPage() {
               setStatusFilter('');
               setOrdering('');
             }}
-            className="h-10 shrink-0 rounded-xl border border-slate-200 px-3.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+            className="dvs-btn-secondary h-10 shrink-0 rounded-full px-4 text-sm font-medium"
           >
             Reset
           </button>
@@ -461,7 +463,7 @@ export default function TemplateManagementPage() {
             <button
               type="button"
               onClick={() => setTemplateFormOpen(false)}
-              className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700"
+              className="dvs-btn-secondary rounded-full px-4 py-2 text-sm font-medium"
             >
               Cancel
             </button>
@@ -469,7 +471,7 @@ export default function TemplateManagementPage() {
               type="submit"
               form="template-form"
               disabled={saving}
-              className="rounded-xl bg-[#182026] px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              className="dvs-btn-primary rounded-full px-5 py-2 text-sm font-semibold"
             >
               {saving ? 'Saving...' : 'Save Template'}
             </button>
@@ -481,8 +483,8 @@ export default function TemplateManagementPage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Template Name <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Template Name <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="text"
@@ -492,15 +494,15 @@ export default function TemplateManagementPage() {
                   setFieldErrors((prev) => ({ ...prev, template_name: '' }));
                 }}
                 placeholder="e.g. UG 75 Marks Pattern"
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
               {fieldErrors.template_name && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.template_name}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.template_name}</p>
               )}
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-700">
-                Total Marks <span className="text-rose-600">*</span>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">
+                Total Marks <span className="text-[#E11D48]">*</span>
               </label>
               <input
                 type="number"
@@ -512,31 +514,31 @@ export default function TemplateManagementPage() {
                   setTemplateForm({ ...templateForm, total_marks: e.target.value });
                   setFieldErrors((prev) => ({ ...prev, total_marks: '' }));
                 }}
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
               {fieldErrors.total_marks && (
-                <p className="mt-1 text-xs text-rose-600">{fieldErrors.total_marks}</p>
+                <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.total_marks}</p>
               )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-end">
             <div className="sm:col-span-8">
-              <label className="mb-1 block text-xs font-semibold text-slate-700">Description</label>
+              <label className="mb-1 block text-xs font-semibold text-[#333747]">Description</label>
               <input
                 type="text"
                 value={templateForm.description}
                 onChange={(e) => setTemplateForm({ ...templateForm, description: e.target.value })}
                 placeholder="Optional description"
-                className="h-10 w-full rounded-xl border border-slate-300 px-3 text-sm outline-none focus:border-[#0F766E]"
+                className="dvs-input h-10 w-full rounded-xl px-3 text-sm"
               />
             </div>
-            <label className="flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 text-xs font-semibold text-slate-700 sm:col-span-4">
+            <label className="flex h-10 items-center gap-2 rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3 text-xs font-semibold text-[#12131A] sm:col-span-4">
               <input
                 type="checkbox"
                 checked={Boolean(templateForm.is_active)}
                 onChange={(e) => setTemplateForm({ ...templateForm, is_active: e.target.checked })}
-                className="h-4 w-4 accent-[#0F766E]"
+                className="h-4 w-4 accent-[#3E38F5]"
               />
               Active Template
             </label>
@@ -545,27 +547,27 @@ export default function TemplateManagementPage() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <label className="text-xs font-semibold text-slate-700 uppercase">
+                <label className="text-xs font-semibold text-[#333747] uppercase">
                   Question Pattern Rows
                 </label>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600 tabular-nums">
+                <span className="rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-2.5 py-0.5 text-[11px] font-semibold text-[#3E38F5] tabular-nums">
                   Sum: {questionMarksTotal}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={addQuestionRow}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#0F766E] px-2.5 py-1 text-xs font-semibold text-[#0F766E] hover:bg-teal-50"
+                className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold"
               >
-                <PlusIcon className="h-3.5 w-3.5" />
+                <PlusIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
                 Add Question
               </button>
             </div>
             {fieldErrors.details && (
-              <p className="text-xs text-rose-600">{fieldErrors.details}</p>
+              <p className="text-xs text-[#E11D48]">{fieldErrors.details}</p>
             )}
 
-            <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <div className="space-y-2 rounded-2xl border border-[#EAECEF] bg-[#F7F8FC] p-3">
               {templateForm.details.map((row, idx) => (
                 <div key={idx} className="grid grid-cols-12 items-center gap-2">
                   <input
@@ -576,12 +578,12 @@ export default function TemplateManagementPage() {
                       setFieldErrors((prev) => ({ ...prev, details: '' }));
                     }}
                     placeholder="Q1"
-                    className="col-span-3 h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs outline-none"
+                    className="dvs-input col-span-3 h-9 rounded-lg px-2.5 text-xs"
                   />
                   <select
                     value={row.category}
                     onChange={(e) => updateQuestionRow(idx, 'category', e.target.value)}
-                    className="col-span-3 h-9 rounded-lg border border-slate-300 bg-white px-2 text-xs outline-none"
+                    className="dvs-input col-span-3 h-9 rounded-lg px-2 text-xs"
                   >
                     <option value="LOT">LOT</option>
                     <option value="MOT">MOT</option>
@@ -598,13 +600,14 @@ export default function TemplateManagementPage() {
                       setFieldErrors((prev) => ({ ...prev, details: '' }));
                     }}
                     placeholder="Marks"
-                    className="col-span-3 h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs outline-none"
+                    className="dvs-input col-span-3 h-9 rounded-lg px-2.5 text-xs"
                   />
-                  <label className="col-span-2 flex items-center gap-1 text-xs text-slate-600">
+                  <label className="col-span-2 flex items-center gap-1 text-xs text-[#4A5060]">
                     <input
                       type="checkbox"
                       checked={row.is_compulsory}
                       onChange={(e) => updateQuestionRow(idx, 'is_compulsory', e.target.checked)}
+                      className="accent-[#3E38F5]"
                     />
                     Req
                   </label>
@@ -612,7 +615,7 @@ export default function TemplateManagementPage() {
                     type="button"
                     onClick={() => removeQuestionRow(idx)}
                     disabled={templateForm.details.length <= 1}
-                    className="col-span-1 text-xs font-semibold text-rose-600 hover:text-rose-800 disabled:opacity-30"
+                    className="dvs-btn-delete col-span-1 flex h-8 items-center justify-center rounded-lg text-xs font-semibold"
                   >
                     ✕
                   </button>
