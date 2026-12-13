@@ -28,6 +28,7 @@ const ADMIN_NAV = [
   { to: '/templates', label: 'Template Management', icon: DocumentDuplicateIcon },
   { to: '/upload-scripts', label: 'Upload Answer Scripts', icon: UploadCloudIcon },
   { to: '/staff', label: 'Staff Management', icon: UsersIcon },
+  { to: '/guidelines', label: 'Guidelines', icon: BookOpenIcon },
   { to: '/reports', label: 'Reports', icon: ChartBarIcon },
   { to: '/students', label: 'Student Management', icon: AcademicCapIcon },
 ];

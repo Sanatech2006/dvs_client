@@ -15,6 +15,7 @@ import QuestionPaperManagementPage from '../features/valuation/QuestionPaperMana
 import TemplateManagementPage from '../features/valuation/TemplateManagementPage';
 import UploadAnswerScriptsPage from '../features/valuation/UploadAnswerScriptsPage';
 import MainLayout from '../layouts/MainLayout';
+import GuidelinesPage from '../features/guidelines/GuidelinesPage';
 
 function FullScreenSpinner() {
   return (
@@ -149,6 +150,14 @@ export default function AppRoutes() {
             </RequireAuth>
           }
         />
+        <Route
+  path="/guidelines"
+  element={
+    <RequireAuth allowedRoles={['ADMIN']}>
+      <GuidelinesPage />
+    </RequireAuth>
+  }
+/>
         <Route
           path="/reports"
           element={

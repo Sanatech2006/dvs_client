@@ -97,20 +97,43 @@ export default function ReportsPage() {
       label: 'Dept',
       render: (r) => <StatusBadge label={r.department_code} tone="teal" />,
     },
-    { key: 'registered_students', label: 'Students' },
+    { key: 'registered_students', label: 'Script Counts' },
     {
       key: 'uploaded_scripts',
-      label: 'Uploaded / Expected',
+      label: 'Uploaded',
       render: (r) => (
-        <span className="tabular-nums">
-          <strong className="text-[#12131A]">{r.uploaded_scripts}</strong> / {r.expected_scripts}
+        <span className="font-semibold text-[#12131A] tabular-nums">
+          {r.uploaded_scripts}
         </span>
       ),
     },
-    { key: 'pending_uploads', label: 'Pending' },
+    { key: 'pending_evaluation', label: 'Pending' },
     { key: 'assigned_scripts', label: 'Assigned' },
     { key: 'unassigned_scripts', label: 'Unassigned' },
-    { key: 'submitted_scripts', label: 'Evaluated' },
+    {
+      key: 'staff_assigned',
+      label: 'Staff Assigned',
+      render: (r) => {
+        const names = Array.isArray(r.assigned_staff_names)
+          ? r.assigned_staff_names.filter(Boolean)
+          : [];
+        if (names.length > 0) {
+          return (
+            <span className="font-medium text-[#12131A]">
+              {names.join(', ')}
+            </span>
+          );
+        }
+        if (r.staff_assigned && r.staff_assigned !== 'Not Assigned') {
+          return (
+            <span className="font-medium text-[#12131A]">
+              {r.staff_assigned}
+            </span>
+          );
+        }
+        return <StatusBadge label="Not Assigned" tone="slate" />;
+      },
+    },
     {
       key: 'upload_status',
       label: 'Status',
@@ -176,24 +199,28 @@ export default function ReportsPage() {
       label: 'Dept',
       render: (r) => <StatusBadge label={r.department_code} tone="teal" />,
     },
-    {
-      key: 'year_sem',
-      label: 'Year / Sem',
-      render: (r) => {
-        const parts = [];
-        if (r.year != null) parts.push(`Y${r.year}`);
-        if (r.semester != null) parts.push(`S${r.semester}`);
-        return parts.length > 0 ? parts.join(' / ') : '-';
-      },
-    },
+    // {
+    //   key: 'year_sem',
+    //   label: 'Year / Sem',
+    //   render: (r) => {
+    //     const parts = [];
+    //     if (r.year != null) parts.push(`Y${r.year}`);
+    //     if (r.semester != null) parts.push(`S${r.semester}`);
+    //     return parts.length > 0 ? parts.join(' / ') : '-';
+    //   },
+    // },
     { key: 'packets_count', label: 'Packets' },
-    { key: 'registered_students', label: 'Students' },
+    { key: 'registered_students', label: 'Script Counts' },
     {
       key: 'uploaded_scripts',
-      label: 'Uploaded / Expected',
-      render: (r) => `${r.uploaded_scripts} / ${r.expected_scripts}`,
+      label: 'Uploaded',
+      render: (r) => (
+        <span className="font-semibold text-[#12131A] tabular-nums">
+          {r.uploaded_scripts}
+        </span>
+      ),
     },
-    { key: 'pending_uploads', label: 'Pending' },
+    { key: 'pending_evaluation', label: 'Pending' },
     { key: 'assigned_scripts', label: 'Assigned' },
     { key: 'unassigned_scripts', label: 'Unassigned' },
     { key: 'submitted_scripts', label: 'Evaluated' },
@@ -208,7 +235,7 @@ export default function ReportsPage() {
     { key: 'packet_number', label: 'Packet' },
     { key: 'course_code', label: 'Course' },
     { key: 'department_code', label: 'Dept' },
-    { key: 'filename', label: 'Filename' },
+    // { key: 'filename', label: 'Filename' },
     {
       key: 'is_assigned',
       label: 'Assignment',
