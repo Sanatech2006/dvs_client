@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import {
   bulkDeleteCourses,
   createCourse,
@@ -15,6 +15,7 @@ import {
   updateExamination,
 } from '../../api/academics';
 import { extractApiError, extractFieldErrors } from '../../api/client';
+import { listQuestionTemplates } from '../../api/valuation';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -40,6 +41,7 @@ const COURSE_EXCEL_COLUMNS = [
   { key: 'course_code', label: 'Course Code' },
   { key: 'course_title', label: 'Course Title' },
   { key: 'department_code', label: 'Department' },
+  { key: 'template_name', label: 'Question Template' },
   { key: 'year', label: 'Year (Optional)' },
   { key: 'semester', label: 'Semester (Optional)' },
 ];
@@ -48,6 +50,7 @@ const EMPTY_COURSE_FORM = {
   course_code: '',
   course_title: '',
   department_code: '',
+  template: '',
   year: '',
   semester: '',
 };
@@ -82,6 +85,8 @@ export default function CourseManagementPage() {
   // Courses state
   const [courses, setCourses] = useState([]);
   const [allCourses, setAllCourses] = useState([]);
+  const [templates, setTemplates] = useState([]);
+  const [templatesLoaded, setTemplatesLoaded] = useState(false);
   const [coursesCount, setCoursesCount] = useState(0);
   const [coursesPage, setCoursesPage] = useState(1);
   const [coursesOrdering, setCoursesOrdering] = useState('');
@@ -111,10 +116,16 @@ export default function CourseManagementPage() {
 
   const loadAllCourses = useCallback(async () => {
     try {
-      const crsAll = await listCourses({ all: 'true' });
+      const [crsAll, tplAll] = await Promise.all([
+        listCourses({ all: 'true' }),
+        listQuestionTemplates({ all: 'true' }),
+      ]);
       setAllCourses(crsAll?.results || []);
+      setTemplates(tplAll?.results || []);
     } catch {
       // Ignore secondary refresh error
+    } finally {
+      setTemplatesLoaded(true);
     }
   }, []);
 
@@ -171,7 +182,12 @@ export default function CourseManagementPage() {
   // Course CRUD handlers
   const openCreateCourse = () => {
     setEditingCourse(null);
-    setCourseForm(EMPTY_COURSE_FORM);
+    const activeTemplates = templates.filter((t) => t.is_active);
+    const defaultTemplate = activeTemplates[0] || templates[0];
+    setCourseForm({
+      ...EMPTY_COURSE_FORM,
+      template: defaultTemplate?.id ? String(defaultTemplate.id) : '',
+    });
     setFieldErrors({});
     setModalError('');
     setCourseFormOpen(true);
@@ -183,6 +199,7 @@ export default function CourseManagementPage() {
       course_code: c.course_code,
       course_title: c.course_title,
       department_code: c.department_code,
+      template: c.template ? String(c.template) : '',
       year: c.year != null ? String(c.year) : '',
       semester: c.semester != null ? String(c.semester) : '',
     });
@@ -197,6 +214,7 @@ export default function CourseManagementPage() {
     if (!courseForm.course_code.trim()) errs.course_code = 'Course Code is required.';
     if (!courseForm.course_title.trim()) errs.course_title = 'Course Title is required.';
     if (!courseForm.department_code.trim()) errs.department_code = 'Department Code is required.';
+    if (!courseForm.template) errs.template = 'Question Template is required.';
 
     const trimmedYear = String(courseForm.year ?? '').trim();
     const trimmedSemester = String(courseForm.semester ?? '').trim();
@@ -226,6 +244,7 @@ export default function CourseManagementPage() {
         course_code: courseForm.course_code.trim().toUpperCase(),
         course_title: courseForm.course_title.trim(),
         department_code: courseForm.department_code.trim().toUpperCase(),
+        template: Number(courseForm.template),
         year: trimmedYear !== '' ? Number(trimmedYear) : null,
         semester: trimmedSemester !== '' ? Number(trimmedSemester) : null,
       };
@@ -390,6 +409,23 @@ export default function CourseManagementPage() {
       sortable: true,
       render: (r) => <StatusBadge label={r.department_code} tone="teal" />,
     },
+    {
+      key: 'template_name',
+      label: 'Question Template',
+      sortable: true,
+      sortKey: 'template__template_name',
+      render: (r) =>
+        r.template_name ? (
+          <div>
+            <p className="font-medium text-[#12131A]">{r.template_name}</p>
+            {r.template_total_marks != null && (
+              <p className="text-xs text-[#646A7B]">{r.template_total_marks} Marks</p>
+            )}
+          </div>
+        ) : (
+          <StatusBadge label="Not Configured" tone="amber" />
+        ),
+    },
     { key: 'year', label: 'Year', sortable: true, render: (r) => (r.year != null ? `Year ${r.year}` : '-') },
     { key: 'semester', label: 'Sem', sortable: true, render: (r) => (r.semester != null ? `Sem ${r.semester}` : '-') },
     {
@@ -416,6 +452,13 @@ export default function CourseManagementPage() {
                 { label: 'Course Code', value: r.course_code },
                 { label: 'Department', value: r.department_code },
                 { label: 'Course Title', value: r.course_title, fullWidth: true },
+                {
+                  label: 'Question Template',
+                  value: r.template_name
+                    ? `${r.template_name}${r.template_total_marks != null ? ` (${r.template_total_marks} Marks)` : ''}`
+                    : 'Not Configured',
+                  fullWidth: true,
+                },
                 { label: 'Year', value: r.year != null ? `Year ${r.year}` : '-' },
                 { label: 'Semester', value: r.semester != null ? `Semester ${r.semester}` : '-' },
                 { label: 'Linked Packets', value: String(r.packets_count ?? 0) },
@@ -531,6 +574,21 @@ export default function CourseManagementPage() {
           </button>
         ))}
       </div>
+
+      {templatesLoaded && templates.length === 0 && (
+        <AlertBanner
+          type="info"
+          message={
+            <>
+              Ensure at least one Question Template (
+              <Link to="/templates" className="font-semibold text-[#3E38F5] underline hover:text-[#312CD6]">
+                Template Management
+              </Link>
+              ) exists before creating a Course.
+            </>
+          }
+        />
+      )}
 
       {banner && (
         <AlertBanner
@@ -717,6 +775,30 @@ export default function CourseManagementPage() {
             />
             {fieldErrors.course_title && (
               <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.course_title}</p>
+            )}
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-semibold text-[#333747]">
+              Question Template <span className="text-[#E11D48]">*</span>
+            </label>
+            <SearchableSelect
+              placeholder="Select Question Template..."
+              searchPlaceholder="Search template..."
+              value={courseForm.template}
+              onChange={(val) => {
+                setCourseForm({ ...courseForm, template: val });
+                setFieldErrors((prev) => ({ ...prev, template: '' }));
+              }}
+              options={templates.map((t) => ({
+                value: String(t.id),
+                label: t.template_name,
+                sublabel: t.is_active ? 'Active' : 'Inactive',
+                badge: `${t.total_marks} Marks`,
+              }))}
+            />
+            {fieldErrors.template && (
+              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.template}</p>
             )}
           </div>
 

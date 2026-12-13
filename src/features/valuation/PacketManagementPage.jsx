@@ -8,7 +8,6 @@ import {
   downloadPacketTemplate,
   importPacketExcel,
   listPackets,
-  listQuestionTemplates,
   previewPacketExcel,
   updatePacket,
 } from '../../api/valuation';
@@ -37,7 +36,6 @@ const PACKET_EXCEL_COLUMNS = [
   { key: 'packet_number', label: 'Packet Number' },
   { key: 'course_code', label: 'Course Code' },
   { key: 'department_code', label: 'Department' },
-  { key: 'template_name', label: 'Template Name' },
   { key: 'number_of_answer_scripts', label: 'Scripts Count' },
   { key: 'examination_name', label: 'Examination' },
 ];
@@ -45,7 +43,6 @@ const PACKET_EXCEL_COLUMNS = [
 const EMPTY_PACKET_FORM = {
   packet_number: '',
   course: '',
-  template: '',
   examination: '',
   number_of_answer_scripts: '25',
 };
@@ -62,7 +59,6 @@ export default function PacketManagementPage() {
   const [deptFilter, setDeptFilter] = useState('');
 
   const [allCourses, setAllCourses] = useState([]);
-  const [templates, setTemplates] = useState([]);
   const [exams, setExams] = useState([]);
   const [refsLoaded, setRefsLoaded] = useState(false);
 
@@ -81,13 +77,11 @@ export default function PacketManagementPage() {
 
   const loadReferences = useCallback(async () => {
     try {
-      const [crsAll, tplAll, exmAll] = await Promise.all([
+      const [crsAll, exmAll] = await Promise.all([
         listCourses({ all: 'true' }),
-        listQuestionTemplates({ all: 'true' }),
         listExaminations({ all: 'true' }),
       ]);
       setAllCourses(crsAll?.results || []);
-      setTemplates(tplAll?.results || []);
       setExams(exmAll?.results || []);
     } catch {
       // Ignore secondary reference refresh error
@@ -126,12 +120,9 @@ export default function PacketManagementPage() {
 
   const openCreatePacket = () => {
     setEditingPacket(null);
-    const activeTemplates = templates.filter((t) => t.is_active);
-    const defaultTemplate = activeTemplates[0] || templates[0];
     setPacketForm({
       ...EMPTY_PACKET_FORM,
       course: allCourses[0]?.id ? String(allCourses[0].id) : '',
-      template: defaultTemplate?.id ? String(defaultTemplate.id) : '',
     });
     setFieldErrors({});
     setModalError('');
@@ -143,7 +134,6 @@ export default function PacketManagementPage() {
     setPacketForm({
       packet_number: p.packet_number,
       course: String(p.course),
-      template: String(p.template),
       examination: p.examination ? String(p.examination) : '',
       number_of_answer_scripts: String(p.number_of_answer_scripts),
     });
@@ -157,7 +147,6 @@ export default function PacketManagementPage() {
     const errs = {};
     if (!packetForm.packet_number.trim()) errs.packet_number = 'Packet Number is required.';
     if (!packetForm.course) errs.course = 'Course is required.';
-    if (!packetForm.template) errs.template = 'Question Template is required.';
     const countText = String(packetForm.number_of_answer_scripts ?? '').trim();
     if (!/^\d+$/.test(countText) || parseInt(countText, 10) < 1) {
       errs.number_of_answer_scripts = 'Number of answer scripts must be a whole integer (>= 1).';
@@ -174,7 +163,6 @@ export default function PacketManagementPage() {
       const payload = {
         packet_number: packetForm.packet_number.trim(),
         course: Number(packetForm.course),
-        template: Number(packetForm.template),
         examination: packetForm.examination ? Number(packetForm.examination) : null,
         number_of_answer_scripts: parseInt(countText, 10),
       };
@@ -220,6 +208,9 @@ export default function PacketManagementPage() {
   };
 
   const uniqueDepts = Array.from(new Set(allCourses.map((c) => c.department_code))).sort();
+  const selectedCourseForPacket = allCourses.find(
+    (c) => String(c.id) === String(packetForm.course)
+  );
 
   const packetColumns = [
     {
@@ -249,68 +240,83 @@ export default function PacketManagementPage() {
     },
     { key: 'template_name', label: 'Question Template' },
     {
-      key: 'number_of_answer_scripts',
-      label: 'Scripts / Students',
+      key: 'uploaded_count',
+      label: 'Uploaded',
       sortable: true,
-      render: (r) => (
-        <span className="text-xs text-[#4A5060] tabular-nums">
-          <strong className="text-[#12131A]">{r.uploaded_count}</strong> / {r.number_of_answer_scripts} uploaded •{' '}
-          {r.registered_students_count} students
-        </span>
-      ),
+      sortKey: 'annotated_uploaded_count',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-semibold text-[#12131A] tabular-nums whitespace-nowrap',
+      render: (r) => Number(r.uploaded_count ?? 0),
+    },
+    {
+      key: 'remaining_count',
+      label: 'Pending',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-medium text-[#12131A] tabular-nums whitespace-nowrap',
+      render: (r) => {
+        const uploaded = Number(r.uploaded_count ?? 0);
+        return Number(
+          r.remaining_count ?? Math.max(0, (r.number_of_answer_scripts ?? 0) - uploaded)
+        );
+      },
     },
     {
       key: 'actions',
       label: 'Actions',
       headerClassName: 'text-right',
       cellClassName: 'text-right whitespace-nowrap',
-      render: (r) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() =>
-              setViewRecord({
-                title: r.packet_number,
-                subtitle: 'Packet Master Overview',
-                fields: [
-                  { label: 'Packet Number', value: r.packet_number },
-                  { label: 'Department', value: r.department_code },
-                  { label: 'Course', value: `${r.course_code} — ${r.course_title}`, fullWidth: true },
-                  { label: 'Question Template', value: r.template_name },
-                  { label: 'Examination', value: r.examination_name || 'Not Linked' },
-                  { label: 'Expected Scripts', value: String(r.number_of_answer_scripts) },
-                  { label: 'Registered Students', value: String(r.registered_students_count ?? 0) },
-                  {
-                    label: 'Uploaded / Assigned',
-                    value: `${r.uploaded_count} uploaded / ${r.assigned_count} assigned`,
-                    fullWidth: true,
-                  },
-                ],
-              })
-            }
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View
-          </button>
-          <button
-            type="button"
-            onClick={() => openEditPacket(r)}
-            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <PencilIcon className="h-3.5 w-3.5" />
-            Edit
-          </button>
-          <button
-            type="button"
-            onClick={() => setDeleteConfirm(r)}
-            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <TrashIcon className="h-3.5 w-3.5" />
-            Delete
-          </button>
-        </div>
-      ),
+      render: (r) => {
+        const uploaded = Number(r.uploaded_count ?? 0);
+        const pending = Number(
+          r.remaining_count ?? Math.max(0, (r.number_of_answer_scripts ?? 0) - uploaded)
+        );
+        return (
+          <div className="inline-flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() =>
+                setViewRecord({
+                  title: r.packet_number,
+                  subtitle: 'Packet Master Overview',
+                  fields: [
+                    { label: 'Packet Number', value: r.packet_number },
+                    { label: 'Department', value: r.department_code },
+                    { label: 'Course', value: `${r.course_code} — ${r.course_title}`, fullWidth: true },
+                    { label: 'Question Template', value: r.template_name || 'Not Configured' },
+                    { label: 'Examination', value: r.examination_name || 'Not Linked' },
+                    { label: 'Total Scripts', value: String(r.number_of_answer_scripts ?? 0) },
+                    { label: 'Registered Students', value: String(r.registered_students_count ?? 0) },
+                    { label: 'Uploaded', value: String(uploaded) },
+                    { label: 'Pending', value: String(pending) },
+                    { label: 'Assigned', value: String(r.assigned_count ?? 0) },
+                    { label: 'Unassigned', value: String(r.unassigned_count ?? 0) },
+                  ],
+                })
+              }
+              className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
+            >
+              <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
+              View
+            </button>
+            <button
+              type="button"
+              onClick={() => openEditPacket(r)}
+              className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
+            >
+              <PencilIcon className="h-3.5 w-3.5" />
+              Edit
+            </button>
+            <button
+              type="button"
+              onClick={() => setDeleteConfirm(r)}
+              className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
+            >
+              <TrashIcon className="h-3.5 w-3.5" />
+              Delete
+            </button>
+          </div>
+        );
+      },
     },
   ];
 
@@ -319,7 +325,7 @@ export default function PacketManagementPage() {
       <PageHeader
         icon={ArchiveBoxIcon}
         title="Packet Management"
-        subtitle="Create, edit, view, and bulk-import answer script packets linked to courses and marking templates."
+        subtitle="Create, edit, view, and bulk-import answer script packets linked to courses."
         actions={
           <>
             <button
@@ -350,7 +356,7 @@ export default function PacketManagementPage() {
         }
       />
 
-      {refsLoaded && (allCourses.length === 0 || templates.length === 0) && (
+      {refsLoaded && allCourses.length === 0 && (
         <AlertBanner
           type="info"
           message={
@@ -359,11 +365,7 @@ export default function PacketManagementPage() {
               <Link to="/courses" className="font-semibold text-[#3E38F5] underline hover:text-[#312CD6]">
                 Course Management
               </Link>
-              ) and one Question Template (
-              <Link to="/templates" className="font-semibold text-[#3E38F5] underline hover:text-[#312CD6]">
-                Template Management
-              </Link>
-              ) exist before creating a Packet.
+              ) exists before creating a Packet.
             </>
           }
         />
@@ -432,7 +434,7 @@ export default function PacketManagementPage() {
           setPacketsOrdering(next);
         }}
         emptyTitle="No packets configured"
-        emptyDescription="Create packets linking a Course, Question Template, and script count before adding students or uploading scripts."
+        emptyDescription="Create packets linking a Course and script count before adding students or uploading scripts."
       />
 
       <DetailModal
@@ -504,6 +506,7 @@ export default function PacketManagementPage() {
               }}
               options={allCourses.map((c) => {
                 const metaParts = [];
+                if (c.template_name) metaParts.push(c.template_name);
                 if (c.year != null) metaParts.push(`Year ${c.year}`);
                 if (c.semester != null) metaParts.push(`Sem ${c.semester}`);
                 return {
@@ -514,31 +517,16 @@ export default function PacketManagementPage() {
                 };
               })}
             />
+            {selectedCourseForPacket && (
+              <p className="mt-1.5 text-xs text-[#646A7B]">
+                QP Template (from Course Master):{' '}
+                <span className="font-semibold text-[#12131A]">
+                  {selectedCourseForPacket.template_name || 'Not configured'}
+                </span>
+              </p>
+            )}
             {fieldErrors.course && (
               <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.course}</p>
-            )}
-          </div>
-
-          <div>
-            <label className="mb-1 block text-xs font-semibold text-[#333747]">
-              Question Template <span className="text-[#E11D48]">*</span>
-            </label>
-            <SearchableSelect
-              placeholder="Select Question Template..."
-              searchPlaceholder="Search template..."
-              value={packetForm.template}
-              onChange={(val) => {
-                setPacketForm({ ...packetForm, template: val });
-                setFieldErrors((prev) => ({ ...prev, template: '' }));
-              }}
-              options={templates.map((t) => ({
-                value: String(t.id),
-                label: t.template_name,
-                badge: `${t.total_marks} Marks`,
-              }))}
-            />
-            {fieldErrors.template && (
-              <p className="mt-1 text-xs text-[#E11D48]">{fieldErrors.template}</p>
             )}
           </div>
 
@@ -587,7 +575,7 @@ export default function PacketManagementPage() {
         open={packetBulkOpen}
         onClose={() => setPacketBulkOpen(false)}
         title="Bulk Upload Packets (Excel)"
-        subtitle="Import Packet Master records referencing existing Courses and Question Templates."
+        subtitle="Import Packet Master records referencing existing Courses."
         columns={PACKET_EXCEL_COLUMNS}
         onDownloadTemplate={downloadPacketTemplate}
         onPreviewFile={previewPacketExcel}

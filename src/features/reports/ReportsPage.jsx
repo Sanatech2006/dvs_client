@@ -80,11 +80,13 @@ export default function ReportsPage() {
     {
       key: 'packet_number',
       label: 'Packet Number',
+      cellClassName: 'whitespace-nowrap',
       render: (r) => <span className="font-semibold text-[#3E38F5]">{r.packet_number}</span>,
     },
     {
       key: 'course_code',
       label: 'Course',
+      cellClassName: 'min-w-[160px]',
       render: (r) => (
         <div>
           <p className="font-medium text-[#12131A]">{r.course_code}</p>
@@ -95,24 +97,44 @@ export default function ReportsPage() {
     {
       key: 'department_code',
       label: 'Dept',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => <StatusBadge label={r.department_code} tone="teal" />,
     },
-    { key: 'registered_students', label: 'Script Counts' },
+    {
+      key: 'expected_scripts',
+      label: 'Script Counts',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-semibold text-[#12131A] tabular-nums whitespace-nowrap',
+    },
     {
       key: 'uploaded_scripts',
       label: 'Uploaded',
-      render: (r) => (
-        <span className="font-semibold text-[#12131A] tabular-nums">
-          {r.uploaded_scripts}
-        </span>
-      ),
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-semibold text-[#12131A] tabular-nums whitespace-nowrap',
     },
-    { key: 'pending_evaluation', label: 'Pending' },
-    { key: 'assigned_scripts', label: 'Assigned' },
-    { key: 'unassigned_scripts', label: 'Unassigned' },
+    {
+      key: 'pending_uploads',
+      label: 'Pending',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-medium text-[#12131A] tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'assigned_scripts',
+      label: 'Assigned',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-medium text-[#12131A] tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'unassigned_scripts',
+      label: 'Unassigned',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-medium text-[#12131A] tabular-nums whitespace-nowrap',
+    },
     {
       key: 'staff_assigned',
       label: 'Staff Assigned',
+      cellClassName: 'min-w-[140px]',
       render: (r) => {
         const names = Array.isArray(r.assigned_staff_names)
           ? r.assigned_staff_names.filter(Boolean)
@@ -137,15 +159,17 @@ export default function ReportsPage() {
     {
       key: 'upload_status',
       label: 'Status',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
         <StatusBadge
           label={r.upload_status}
           tone={
             r.upload_status === 'Complete'
-              ? 'emerald'
-              : r.upload_status === 'Partial'
-              ? 'amber'
-              : 'slate'
+              ? 'green'
+              : r.upload_status === 'In Progress'
+              ? 'blue'
+              : 'red'
           }
         />
       ),
@@ -156,25 +180,41 @@ export default function ReportsPage() {
     {
       key: 'staff_id',
       label: 'Staff ID',
+      cellClassName: 'whitespace-nowrap',
       render: (r) => <span className="font-semibold text-[#12131A]">{r.staff_id}</span>,
     },
     { key: 'staff_name', label: 'Examiner Name' },
     {
       key: 'department_code',
       label: 'Department',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => <StatusBadge label={r.department_code} tone="teal" />,
     },
     {
       key: 'total_assigned',
       label: 'Total Assigned',
-      render: (r) => <span className="font-bold text-[#12131A] tabular-nums">{r.total_assigned}</span>,
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-bold text-[#12131A] tabular-nums whitespace-nowrap',
     },
-    { key: 'pending_count', label: 'Pending' },
-    { key: 'in_progress_count', label: 'In Progress' },
+    {
+      key: 'pending_count',
+      label: 'Pending',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'in_progress_count',
+      label: 'In Progress',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
     {
       key: 'submitted_count',
       label: 'Submitted',
-      render: (r) => <StatusBadge label={String(r.submitted_count)} tone="emerald" />,
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
+      render: (r) => <StatusBadge label={String(r.submitted_count)} tone="green" />,
     },
     {
       key: 'packet_numbers',
@@ -191,39 +231,59 @@ export default function ReportsPage() {
     {
       key: 'course_code',
       label: 'Course Code',
+      cellClassName: 'whitespace-nowrap',
       render: (r) => <span className="font-semibold text-[#12131A]">{r.course_code}</span>,
     },
     { key: 'course_title', label: 'Course Title' },
     {
       key: 'department_code',
       label: 'Dept',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => <StatusBadge label={r.department_code} tone="teal" />,
     },
-    // {
-    //   key: 'year_sem',
-    //   label: 'Year / Sem',
-    //   render: (r) => {
-    //     const parts = [];
-    //     if (r.year != null) parts.push(`Y${r.year}`);
-    //     if (r.semester != null) parts.push(`S${r.semester}`);
-    //     return parts.length > 0 ? parts.join(' / ') : '-';
-    //   },
-    // },
-    { key: 'packets_count', label: 'Packets' },
-    { key: 'registered_students', label: 'Script Counts' },
+    {
+      key: 'packets_count',
+      label: 'Packets',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'expected_scripts',
+      label: 'Script Counts',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-semibold text-[#12131A] tabular-nums whitespace-nowrap',
+    },
     {
       key: 'uploaded_scripts',
       label: 'Uploaded',
-      render: (r) => (
-        <span className="font-semibold text-[#12131A] tabular-nums">
-          {r.uploaded_scripts}
-        </span>
-      ),
+      headerClassName: 'text-center',
+      cellClassName: 'text-center font-semibold text-[#12131A] tabular-nums whitespace-nowrap',
     },
-    { key: 'pending_evaluation', label: 'Pending' },
-    { key: 'assigned_scripts', label: 'Assigned' },
-    { key: 'unassigned_scripts', label: 'Unassigned' },
-    { key: 'submitted_scripts', label: 'Evaluated' },
+    {
+      key: 'pending_uploads',
+      label: 'Pending',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'assigned_scripts',
+      label: 'Assigned',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'unassigned_scripts',
+      label: 'Unassigned',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
+    {
+      key: 'submitted_scripts',
+      label: 'Evaluated',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center tabular-nums whitespace-nowrap',
+    },
   ];
 
   const scriptColumns = [
@@ -252,10 +312,18 @@ export default function ReportsPage() {
     {
       key: 'evaluation_status',
       label: 'Evaluation Status',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
         <StatusBadge
           label={r.evaluation_status}
-          tone={r.evaluation_status === 'SUBMITTED' ? 'emerald' : 'slate'}
+          tone={
+            r.evaluation_status === 'SUBMITTED'
+              ? 'green'
+              : r.evaluation_status === 'IN_PROGRESS'
+              ? 'blue'
+              : 'red'
+          }
         />
       ),
     },
@@ -444,10 +512,10 @@ export default function ReportsPage() {
       {reportTab === 'examiners' && (
         <DataTable
           columns={examinerColumns}
-          rows={data?.examiner_allocation || []}
+          rows={(data?.examiner_allocation || []).filter((e) => (e.total_assigned || 0) > 0)}
           loading={loading}
-          emptyTitle="No examiner records match current filters"
-          emptyDescription="Add staff in Staff Management and assign answer scripts to view examiner workload."
+          emptyTitle="No examiners with allocated scripts"
+          emptyDescription="Assign uploaded answer scripts to examiners to view allocation workload."
         />
       )}
 

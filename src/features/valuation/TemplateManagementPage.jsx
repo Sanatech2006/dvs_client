@@ -317,6 +317,7 @@ export default function TemplateManagementPage() {
                   { label: 'Template Name', value: r.template_name },
                   { label: 'Status', value: r.is_active ? 'Active' : 'Inactive' },
                   { label: 'Total Marks', value: formatWholeMark(r.total_marks) },
+                  { label: 'Linked Courses', value: String(r.courses_count ?? 0) },
                   { label: 'Linked Packets', value: String(r.packets_count ?? 0) },
                   { label: 'Description', value: r.description || '—', fullWidth: true },
                   {

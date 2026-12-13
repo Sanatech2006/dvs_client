@@ -133,8 +133,16 @@ export default function DashboardPage() {
 
   const summary = data?.summary || {};
   const packets = data?.packet_status || [];
-  const examiners = data?.examiner_allocation || [];
+  const examiners = (data?.examiner_allocation || []).filter((e) => (e.total_assigned || 0) > 0);
   const recentActivity = data?.recent_activity || [];
+
+  const totalScripts = summary.total_expected_scripts ?? 0;
+  const uploadedScripts = summary.total_uploaded_scripts ?? 0;
+  const pendingUploads =
+    summary.pending_script_uploads ?? Math.max(0, totalScripts - uploadedScripts);
+  const assignedScripts = summary.assigned_scripts ?? 0;
+  const unassignedScripts =
+    summary.unassigned_scripts ?? Math.max(0, uploadedScripts - assignedScripts);
 
   return (
     <div className="space-y-6">
@@ -204,15 +212,15 @@ export default function DashboardPage() {
           <StatCard
             label="Total Packets"
             value={summary.total_packets}
-            subtext={`${summary.total_expected_scripts ?? 0} expected script slots`}
+            subtext={`${totalScripts} Total Scripts`}
             to="/packets"
             icon={ChartBarIcon}
             tone="indigo"
           />
           <StatCard
             label="Uploaded Answer Scripts"
-            value={summary.total_uploaded_scripts}
-            subtext={`Out of ${summary.total_expected_scripts ?? 0} total expected`}
+            value={uploadedScripts}
+            subtext={`${uploadedScripts}/${totalScripts} Uploaded`}
             to="/upload-scripts"
             icon={UploadCloudIcon}
             tone="emerald"
@@ -220,24 +228,24 @@ export default function DashboardPage() {
           />
           <StatCard
             label="Pending Uploads"
-            value={summary.pending_script_uploads}
-            subtext="Remaining scripts awaiting PDF upload"
+            value={pendingUploads}
+            subtext={`${pendingUploads}/${totalScripts} Pending`}
             to="/upload-scripts"
             icon={UploadCloudIcon}
             tone="amber"
           />
           <StatCard
             label="Assigned Scripts"
-            value={summary.assigned_scripts}
-            subtext="Actively allocated to examiners"
+            value={assignedScripts}
+            subtext={`${assignedScripts}/${uploadedScripts} Assigned`}
             to="/assign-scripts"
             icon={ClipboardCheckIcon}
             tone="emerald"
           />
           <StatCard
             label="Unassigned Scripts"
-            value={summary.unassigned_scripts}
-            subtext="Uploaded scripts ready for assignment"
+            value={unassignedScripts}
+            subtext={`${unassignedScripts}/${uploadedScripts} Unassigned`}
             to="/assign-scripts"
             icon={ClipboardCheckIcon}
             tone="amber"
@@ -252,7 +260,7 @@ export default function DashboardPage() {
             <div>
               <h2 className="text-base font-bold text-[#12131A]">Packet-wise Uploads & Allocation</h2>
               <p className="text-xs text-[#646A7B]">
-                Comparison of expected, uploaded, and assigned scripts per packet
+                Comparison of total, uploaded, and assigned scripts per packet
               </p>
             </div>
             <Link

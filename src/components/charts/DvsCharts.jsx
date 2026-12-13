@@ -22,7 +22,7 @@ export function PacketUploadsChart({ packets = [] }) {
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#DCE2F0]" />
-            Expected
+            Total Scripts
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-[#3E38F5]" />
@@ -67,7 +67,7 @@ export function PacketUploadsChart({ packets = [] }) {
                       {pkt.packet_number} ({pkt.course_code})
                     </p>
                     <p className="text-[#CBD1E0]">
-                      Exp: {pkt.expected_scripts} • Up: {pkt.uploaded_scripts} • Asg:{' '}
+                      Total: {pkt.expected_scripts} • Up: {pkt.uploaded_scripts} • Asg:{' '}
                       {pkt.assigned_scripts}
                     </p>
                   </div>
@@ -100,11 +100,11 @@ export function PacketUploadsChart({ packets = [] }) {
 }
 
 export function ExaminerAllocationChart({ examiners = [] }) {
-  const items = examiners.slice(0, 8);
+  const items = examiners.filter((e) => (e.total_assigned || 0) > 0).slice(0, 8);
   if (items.length === 0) {
     return (
       <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-[#DFE3EE] bg-[#F7F8FC] text-xs text-[#646A7B]">
-        No examiners in Staff Master yet.
+        No examiners have actively allocated scripts yet.
       </div>
     );
   }
@@ -115,15 +115,15 @@ export function ExaminerAllocationChart({ examiners = [] }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-4 text-xs text-[#5E6472]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#3E38F5]" />
-          Submitted
+          <span className="h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+          Completed
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#8B5CF6]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
           In Progress
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]" />
           Pending
         </span>
       </div>
@@ -152,22 +152,22 @@ export function ExaminerAllocationChart({ examiners = [] }) {
                 {subPct > 0 && (
                   <div
                     style={{ width: `${subPct}%` }}
-                    title={`Submitted: ${ex.submitted_count}`}
-                    className="bg-[#3E38F5] transition-all duration-300"
+                    title={`Completed: ${ex.submitted_count}`}
+                    className="bg-[#16A34A] transition-all duration-300"
                   />
                 )}
                 {progPct > 0 && (
                   <div
                     style={{ width: `${progPct}%` }}
                     title={`In Progress: ${ex.in_progress_count}`}
-                    className="bg-[#8B5CF6] transition-all duration-300"
+                    className="bg-[#2563EB] transition-all duration-300"
                   />
                 )}
                 {pendPct > 0 && (
                   <div
                     style={{ width: `${pendPct}%` }}
                     title={`Pending: ${ex.pending_count}`}
-                    className="bg-[#F59E0B] transition-all duration-300"
+                    className="bg-[#DC2626] transition-all duration-300"
                   />
                 )}
               </div>
@@ -213,7 +213,7 @@ export function ValuationProgressDonut({ summary = {}, stacked = false }) {
                 cy="65"
                 r={radius}
                 fill="none"
-                stroke="#3E38F5"
+                stroke="#16A34A"
                 strokeWidth="15"
                 strokeDasharray={`${subLen} ${circumference}`}
                 strokeDashoffset={0}
@@ -223,7 +223,7 @@ export function ValuationProgressDonut({ summary = {}, stacked = false }) {
                 cy="65"
                 r={radius}
                 fill="none"
-                stroke="#8B5CF6"
+                stroke="#2563EB"
                 strokeWidth="15"
                 strokeDasharray={`${progLen} ${circumference}`}
                 strokeDashoffset={-subLen}
@@ -233,7 +233,7 @@ export function ValuationProgressDonut({ summary = {}, stacked = false }) {
                 cy="65"
                 r={radius}
                 fill="none"
-                stroke="#F59E0B"
+                stroke="#DC2626"
                 strokeWidth="15"
                 strokeDasharray={`${pendLen} ${circumference}`}
                 strokeDashoffset={-(subLen + progLen)}
@@ -243,31 +243,31 @@ export function ValuationProgressDonut({ summary = {}, stacked = false }) {
         </svg>
         <div className="absolute text-center">
           <p className="text-2xl font-bold text-[#12131A] tabular-nums">{completionPct}%</p>
-          <p className="text-[11px] font-medium text-[#646A7B]">Evaluated</p>
+          <p className="text-[11px] font-medium text-[#646A7B]">Completed</p>
         </div>
       </div>
 
       <div className="w-full flex-1 space-y-2.5 text-xs">
-        <div className="flex items-center justify-between rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3.5 py-2.5">
-          <span className="flex items-center gap-2 font-medium text-[#333747]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#3E38F5]" />
-            Submitted
+        <div className="flex items-center justify-between rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2.5">
+          <span className="flex items-center gap-2 font-semibold text-[#15803D]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+            Completed
           </span>
-          <span className="font-bold text-[#12131A] tabular-nums">{submitted}</span>
+          <span className="font-bold text-[#15803D] tabular-nums">{submitted}</span>
         </div>
-        <div className="flex items-center justify-between rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3.5 py-2.5">
-          <span className="flex items-center gap-2 font-medium text-[#333747]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#8B5CF6]" />
+        <div className="flex items-center justify-between rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-3.5 py-2.5">
+          <span className="flex items-center gap-2 font-semibold text-[#1D4ED8]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#2563EB]" />
             In Progress
           </span>
-          <span className="font-bold text-[#12131A] tabular-nums">{inProgress}</span>
+          <span className="font-bold text-[#1D4ED8] tabular-nums">{inProgress}</span>
         </div>
-        <div className="flex items-center justify-between rounded-xl border border-[#EAECEF] bg-[#F7F8FC] px-3.5 py-2.5">
-          <span className="flex items-center gap-2 font-medium text-[#333747]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
-            Pending Evaluation
+        <div className="flex items-center justify-between rounded-xl border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-2.5">
+          <span className="flex items-center gap-2 font-semibold text-[#B91C1C]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#DC2626]" />
+            Pending
           </span>
-          <span className="font-bold text-[#12131A] tabular-nums">{pending}</span>
+          <span className="font-bold text-[#B91C1C] tabular-nums">{pending}</span>
         </div>
       </div>
     </div>
