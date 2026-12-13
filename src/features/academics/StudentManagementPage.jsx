@@ -13,6 +13,7 @@ import {
 } from '../../api/academics';
 import { extractApiError, extractFieldErrors } from '../../api/client';
 import { listPackets } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -280,34 +281,28 @@ export default function StudentManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (row) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={EyeIcon}
+            label="View details"
+            variant="view"
             onClick={() => setViewItem(row)}
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={PencilIcon}
+            label="Edit student"
+            variant="edit"
             onClick={() => openEditModal(row)}
-            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <PencilIcon className="h-3.5 w-3.5" />
-            Edit
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={TrashIcon}
+            label="Delete student"
+            variant="delete"
             onClick={() => setDeleteTarget(row)}
-            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <TrashIcon className="h-3.5 w-3.5" />
-            Delete
-          </button>
+          />
         </div>
       ),
     },

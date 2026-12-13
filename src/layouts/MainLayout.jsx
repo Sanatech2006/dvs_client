@@ -1,41 +1,78 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
-  AcademicCapIcon,
   ArchiveBoxIcon,
+  ArrowUpTrayIcon,
+  BookCheckIcon,
   BookOpenIcon,
   BrandSignalIcon,
   ChartBarIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   ClipboardCheckIcon,
-  DocumentDuplicateIcon,
+  CogIcon,
   DocumentTextIcon,
-  HomeIcon,
   LogoutIcon,
-  UploadCloudIcon,
+  Squares2x2Icon,
+  UserCheckIcon,
   UsersIcon,
 } from '../components/common/Icons';
 import { ENV } from '../config/env';
 import { useAuth } from '../context/AuthContext';
 
-const ADMIN_NAV = [
-  { to: '/dashboard', label: 'Dashboard', icon: HomeIcon },
-  { to: '/assign-scripts', label: 'Assign Answer Scripts', icon: ClipboardCheckIcon },
-  { to: '/courses', label: 'Course Management', icon: BookOpenIcon },
-  { to: '/question-papers', label: 'Question Paper & Answer Key Management', icon: DocumentTextIcon },
-  { to: '/packets', label: 'Packet Management', icon: ArchiveBoxIcon },
-  { to: '/templates', label: 'Template Management', icon: DocumentDuplicateIcon },
-  { to: '/upload-scripts', label: 'Upload Answer Scripts', icon: UploadCloudIcon },
-  { to: '/staff', label: 'Staff Management', icon: UsersIcon },
-  { to: '/guidelines', label: 'Guidelines', icon: BookOpenIcon },
-  { to: '/reports', label: 'Reports', icon: ChartBarIcon },
-  { to: '/students', label: 'Student Management', icon: AcademicCapIcon },
+const ADMIN_NAV_GROUPS = [
+  {
+    id: 'overview',
+    title: null,
+    items: [{ to: '/dashboard', label: 'Dashboard', icon: Squares2x2Icon }],
+  },
+  {
+    id: 'examination',
+    title: 'EXAMINATION MANAGEMENT',
+    items: [
+      { to: '/courses', label: 'Course Management', icon: BookOpenIcon },
+      { to: '/packets', label: 'Packet Management', icon: ArchiveBoxIcon },
+      { to: '/students', label: 'Student Management', icon: UsersIcon },
+      {
+        to: '/question-papers',
+        label: 'Question Paper & Answer Key Management',
+        icon: DocumentTextIcon,
+      },
+    ],
+  },
+  {
+    id: 'valuation',
+    title: 'VALUATION MANAGEMENT',
+    items: [
+      { to: '/staff', label: 'Staff Management', icon: UserCheckIcon },
+      { to: '/upload-scripts', label: 'Answer Script Upload', icon: ArrowUpTrayIcon },
+      { to: '/assign-scripts', label: 'Answer Script Assignment', icon: ClipboardCheckIcon },
+      { to: '/reports', label: 'Reports', icon: ChartBarIcon },
+    ],
+  },
+  {
+    id: 'system',
+    title: 'SYSTEM & SUPPORT',
+    items: [
+      { to: '/templates', label: 'Template Management', icon: CogIcon },
+      { to: '/guidelines', label: 'DVS Guidelines', icon: BookCheckIcon },
+    ],
+  },
 ];
 
-const EXAMINER_NAV = [
-  { to: '/examiner/scripts', label: 'My Assigned Scripts', icon: DocumentTextIcon },
-  { to: '/examiner/question-papers', label: 'Question Papers & Answer Keys', icon: BookOpenIcon },
+const EXAMINER_NAV_GROUPS = [
+  {
+    id: 'evaluation',
+    title: 'EVALUATION',
+    items: [
+      { to: '/examiner/scripts', label: 'My Assigned Scripts', icon: DocumentTextIcon },
+      {
+        to: '/examiner/question-papers',
+        label: 'Question Papers & Answer Keys',
+        icon: BookOpenIcon,
+      },
+    ],
+  },
 ];
 
 export default function MainLayout() {
@@ -45,7 +82,8 @@ export default function MainLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isAdmin = user?.role === 'ADMIN' || user?.is_superuser;
-  const navItems = isAdmin ? ADMIN_NAV : EXAMINER_NAV;
+  const navGroups = isAdmin ? ADMIN_NAV_GROUPS : EXAMINER_NAV_GROUPS;
+  const navItems = navGroups.flatMap((group) => group.items);
   const activeItem = navItems.find((item) => location.pathname.startsWith(item.to));
   const displayName = user?.staff_name || user?.username || 'User';
   const initials = displayName
@@ -108,87 +146,73 @@ export default function MainLayout() {
           )}
 
           {/* Navigation Items */}
-          <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-            {!isCompact && (
-              <p className="px-3 pb-1.5 text-[10px] font-semibold tracking-wider text-[#9298AA] uppercase">
-                {isAdmin ? 'Workspace' : 'Evaluation'}
-              </p>
-            )}
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  title={isCompact ? item.label : undefined}
-                  onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] transition-all duration-150 ${
-                      isCompact ? 'justify-center' : ''
-                    } ${
-                      isActive
-                        ? 'bg-[#EEF2FF] font-semibold text-[#3E38F5]'
-                        : 'font-medium text-[#5E6472] hover:bg-[#F6F7FB] hover:text-[#12131A]'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <Icon
-                        className={`h-[18px] w-[18px] shrink-0 transition-colors ${
-                          isActive ? 'text-[#3E38F5]' : 'text-[#7A8194] group-hover:text-[#12131A]'
-                        }`}
-                      />
-                      {!isCompact && <span className="leading-snug">{item.label}</span>}
-                    </>
-                  )}
-                </NavLink>
-              );
-            })}
+          <nav className="flex-1 overflow-y-auto px-2.5 py-3">
+            {navGroups.map((group, groupIdx) => (
+              <div
+                key={group.id}
+                className={groupIdx > 0 ? 'mt-3 border-t border-[#EAECEF] pt-3' : ''}
+              >
+                {!isCompact && group.title && (
+                  <p className="px-2.5 pb-1.5 text-[10.5px] font-medium tracking-[0.06em] text-[#646A7B] uppercase">
+                    {group.title}
+                  </p>
+                )}
+                <div className="space-y-0.5">
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        title={isCompact ? item.label : undefined}
+                        onClick={() => setMobileOpen(false)}
+                        className={({ isActive }) =>
+                          `group relative flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] transition-all duration-150 ${
+                            isCompact ? 'justify-center' : ''
+                          } ${
+                            isActive
+                              ? 'bg-[#EEF2FF] font-semibold text-[#12131A]'
+                              : 'font-normal text-[#1E2330] hover:bg-[#F6F7FB] hover:text-[#12131A]'
+                          }`
+                        }
+                      >
+                        {({ isActive }) => (
+                          <>
+                            <Icon
+                              className={`h-[18px] w-[18px] shrink-0 transition-colors ${
+                                isActive
+                                  ? 'text-[#3E38F5]'
+                                  : 'text-[#646A7B] group-hover:text-[#12131A]'
+                              }`}
+                            />
+                            {!isCompact && (
+                              <span className="leading-snug">{item.label}</span>
+                            )}
+                          </>
+                        )}
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
         </div>
 
-        {/* Bottom User Profile & Sign Out */}
-        <div className="shrink-0 border-t border-[#EAECEF] bg-[#FAFBFD] p-3">
-          {isCompact ? (
-            <button
-              type="button"
-              onClick={logout}
-              title={`Sign Out (${user?.username})`}
-              className="dvs-btn-secondary flex h-10 w-full items-center justify-center rounded-full text-[#5E6472] hover:border-[#FECDD3] hover:bg-[#FFF1F2] hover:text-[#E11D48]"
-              aria-label="Sign Out"
-            >
-              <LogoutIcon className="h-4 w-4" />
-            </button>
-          ) : (
-            <div className="rounded-2xl border border-[#EAECEF] bg-white p-3 shadow-2xs">
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <div className="dvs-brand-gradient flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white uppercase">
-                    {initials}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-[#12131A]">{displayName}</p>
-                    <p className="truncate text-[11px] text-[#646A7B]">
-                      @{user?.username}
-                      {user?.department_code ? ` • ${user.department_code}` : ''}
-                    </p>
-                  </div>
-                </div>
-                <span className="shrink-0 rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-2 py-0.5 text-[10px] font-semibold text-[#3E38F5] uppercase">
-                  {user?.role}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={logout}
-                className="dvs-btn-secondary mt-2.5 flex w-full items-center justify-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold"
-              >
-                <LogoutIcon className="h-3.5 w-3.5" />
-                Sign Out
-              </button>
-            </div>
-          )}
+        {/* Bottom Logout Action */}
+        <div className="shrink-0 border-t border-[#EAECEF] bg-white px-2.5 py-3">
+          <button
+            type="button"
+            onClick={logout}
+            title={isCompact ? `Logout (${user?.username})` : 'Logout'}
+            aria-label="Logout"
+            className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium text-[#1E2330] transition hover:bg-[#FFF1F2] hover:text-[#DC2626] ${
+              isCompact ? 'justify-center' : ''
+            }`}
+          >
+            <LogoutIcon className="h-[18px] w-[18px] shrink-0 text-[#DC2626]" />
+            {!isCompact && <span>Logout</span>}
+          </button>
         </div>
       </div>
     );
@@ -199,7 +223,7 @@ export default function MainLayout() {
       {/* Desktop Collapsible Sidebar */}
       <aside
         className={`hidden shrink-0 border-r border-[#EAECEF] bg-white transition-[width] duration-200 ease-in-out lg:sticky lg:top-0 lg:block lg:h-screen ${
-          collapsed ? 'w-[76px]' : 'w-64'
+          collapsed ? 'w-[76px]' : 'w-[272px]'
         }`}
       >
         {renderSidebar(false)}
@@ -212,7 +236,7 @@ export default function MainLayout() {
             className="fixed inset-0 bg-[#0F111A]/40 backdrop-blur-[2px]"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 max-w-[82vw] border-r border-[#EAECEF] bg-white shadow-2xl">
+          <aside className="relative z-10 w-[272px] max-w-[85vw] border-r border-[#EAECEF] bg-white shadow-2xl">
             {renderSidebar(true)}
           </aside>
         </div>

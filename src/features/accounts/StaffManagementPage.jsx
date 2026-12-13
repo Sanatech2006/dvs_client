@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { extractApiError, extractFieldErrors } from '../../api/client';
 import {
+  activateStaff,
   bulkDeleteStaff,
   createStaff,
+  deactivateStaff,
   deleteStaff,
   downloadStaffTemplate,
   importStaffExcel,
@@ -11,12 +13,15 @@ import {
   previewStaffExcel,
   updateStaff,
 } from '../../api/staff';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
 import DetailModal from '../../components/common/DetailModal';
 import ExcelBulkModal from '../../components/common/ExcelBulkModal';
 import {
+  BanIcon,
+  CheckCircleIcon,
   DownloadIcon,
   EyeIcon,
   PencilIcon,
@@ -70,6 +75,8 @@ export default function StaffManagementPage() {
   const [saving, setSaving] = useState(false);
 
   const [bulkOpen, setBulkOpen] = useState(false);
+  const [statusAction, setStatusAction] = useState(null); // { row, action: 'activate' | 'deactivate' }
+  const [statusUpdating, setStatusUpdating] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -197,6 +204,38 @@ export default function StaffManagementPage() {
     }
   };
 
+  const handleStatusToggle = async () => {
+    if (!statusAction?.row) return;
+    const { row, action } = statusAction;
+    const isActivate = action === 'activate';
+    setStatusUpdating(true);
+    try {
+      const res = isActivate ? await activateStaff(row.id) : await deactivateStaff(row.id);
+      const updatedStaff = res?.staff;
+      if (updatedStaff) {
+        setRows((prev) => prev.map((item) => (item.id === updatedStaff.id ? updatedStaff : item)));
+        setViewItem((prev) => (prev?.id === updatedStaff.id ? updatedStaff : prev));
+      }
+      const msg =
+        res?.detail ||
+        `Staff '${row.staff_id} - ${row.staff_name}' has been ${isActivate ? 'activated' : 'deactivated'}.`;
+      setBanner({ type: 'success', message: msg });
+      toast.success(msg);
+      setStatusAction(null);
+      await loadStaff();
+    } catch (err) {
+      const msg = extractApiError(
+        err,
+        `Unable to ${isActivate ? 'activate' : 'deactivate'} staff account.`
+      );
+      setBanner({ type: 'error', message: msg });
+      toast.error(msg);
+      setStatusAction(null);
+    } finally {
+      setStatusUpdating(false);
+    }
+  };
+
   const handleBulkDelete = async () => {
     setDeleting(true);
     try {
@@ -233,11 +272,13 @@ export default function StaffManagementPage() {
     },
     {
       key: 'has_login_account',
-      label: 'Examiner Login',
+      label: 'Account Status',
+      sortable: true,
+      sortKey: 'is_active',
       render: (row) => (
         <StatusBadge
-          label={row.has_login_account ? 'Active' : 'Unlinked'}
-          tone={row.has_login_account ? 'emerald' : 'slate'}
+          label={!row.is_active ? 'Deactivated' : row.has_login_account ? 'Active' : 'Unlinked'}
+          tone={!row.is_active ? 'red' : row.has_login_account ? 'emerald' : 'slate'}
         />
       ),
     },
@@ -255,37 +296,39 @@ export default function StaffManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (row) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={EyeIcon}
+            label="View details"
+            variant="view"
             onClick={() => setViewItem(row)}
-            title="View details"
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={PencilIcon}
+            label="Edit staff"
+            variant="edit"
             onClick={() => openEditModal(row)}
-            title="Edit record"
-            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <PencilIcon className="h-3.5 w-3.5" />
-            Edit
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={row.is_active ? BanIcon : CheckCircleIcon}
+            label={row.is_active ? 'Deactivate staff account' : 'Activate staff account'}
+            variant={row.is_active ? 'warning' : 'success'}
+            onClick={() =>
+              setStatusAction({
+                row,
+                action: row.is_active ? 'deactivate' : 'activate',
+              })
+            }
+          />
+          <ActionIconButton
+            icon={TrashIcon}
+            label="Delete staff"
+            variant="delete"
             onClick={() => setDeleteTarget(row)}
-            title="Delete record"
-            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <TrashIcon className="h-3.5 w-3.5" />
-            Delete
-          </button>
+          />
         </div>
       ),
     },
@@ -430,8 +473,18 @@ export default function StaffManagementPage() {
                 { label: 'Staff Name', value: viewItem.staff_name },
                 { label: 'Department Code', value: viewItem.department_code },
                 {
-                  label: 'Examiner Login Account',
-                  value: viewItem.has_login_account ? 'Linked & Active' : 'Not Linked',
+                  label: 'Account Status',
+                  value: !viewItem.is_active
+                    ? 'Deactivated'
+                    : viewItem.has_login_account
+                    ? 'Linked & Active'
+                    : 'Not Linked',
+                },
+                {
+                  label: 'Deactivated At',
+                  value: viewItem.deactivated_at
+                    ? new Date(viewItem.deactivated_at).toLocaleString()
+                    : '—',
                 },
                 { label: 'Active Assigned Scripts', value: String(viewItem.assigned_scripts_count ?? 0) },
                 {
@@ -573,6 +626,30 @@ export default function StaffManagementPage() {
           loadStaff();
           loadDepartments();
         }}
+      />
+
+      <ConfirmModal
+        open={Boolean(statusAction)}
+        onClose={() => setStatusAction(null)}
+        onConfirm={handleStatusToggle}
+        warning={statusAction?.action === 'deactivate'}
+        success={statusAction?.action === 'activate'}
+        loading={statusUpdating}
+        title={
+          statusAction?.action === 'activate'
+            ? 'Activate Staff Account'
+            : 'Deactivate Staff Account'
+        }
+        message={
+          statusAction?.row
+            ? statusAction.action === 'activate'
+              ? `Are you sure you want to activate '${statusAction.row.staff_id} - ${statusAction.row.staff_name}'? Their system access will be restored using their existing credentials, with all previous allocations and valuation history preserved.`
+              : `Are you sure you want to deactivate '${statusAction.row.staff_id} - ${statusAction.row.staff_name}'? They will immediately lose system access and cannot log in, while their existing script allocations and valuation history remain preserved.`
+            : ''
+        }
+        confirmLabel={
+          statusAction?.action === 'activate' ? 'Activate Staff' : 'Deactivate Staff'
+        }
       />
 
       <ConfirmModal

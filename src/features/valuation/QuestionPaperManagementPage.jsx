@@ -8,6 +8,7 @@ import {
   openCourseMaterialPdfInNewTab,
   uploadCourseMaterial,
 } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -489,21 +490,25 @@ export default function QuestionPaperManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={UploadCloudIcon}
+            label={
+              r.upload_status === 'NOT_UPLOADED'
+                ? 'Upload Question Paper / Answer Key'
+                : 'Manage / Replace Files'
+            }
+            variant="primary"
             onClick={() => handleManageRow(r)}
-            className="dvs-btn-primary inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-semibold"
-          >
-            <UploadCloudIcon className="h-3.5 w-3.5" />
-            {r.upload_status === 'NOT_UPLOADED' ? 'Upload' : 'Manage / Replace'}
-          </button>
+          />
           {r.material_id && (
-            <button
-              type="button"
+            <ActionIconButton
+              icon={TrashIcon}
+              label="Delete all uploaded files"
+              variant="delete"
               onClick={() =>
                 setDeleteTarget({
                   course: r,
@@ -511,11 +516,7 @@ export default function QuestionPaperManagementPage() {
                   label: 'all uploaded files',
                 })
               }
-              className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium"
-            >
-              <TrashIcon className="h-3.5 w-3.5" />
-              Delete All
-            </button>
+            />
           )}
         </div>
       ),

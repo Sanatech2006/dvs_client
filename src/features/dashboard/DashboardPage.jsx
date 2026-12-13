@@ -254,8 +254,25 @@ export default function DashboardPage() {
       )}
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="dvs-card rounded-[24px] border border-[#EAECEF] bg-white p-6 lg:col-span-7">
+      <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
+        <div className="dvs-card flex flex-col rounded-[24px] border border-[#EAECEF] bg-white p-6 lg:col-span-7">
+          <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-[#12131A]">Overall Valuation Progress</h2>
+              <p className="text-xs text-[#646A7B]">
+                Evaluation lifecycle breakdown across uploaded answer scripts
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#3E38F5] tabular-nums">
+              Total Scripts: {(summary.submitted_evaluation || 0) + (summary.in_progress_evaluation || 0) + (summary.pending_evaluation || 0)}
+            </span>
+          </div>
+          <div className="flex flex-1 items-center">
+            <ValuationProgressDonut summary={summary} />
+          </div>
+        </div>
+
+        <div className="dvs-card flex flex-col rounded-[24px] border border-[#EAECEF] bg-white p-6 lg:col-span-5">
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-[#12131A]">Packet-wise Uploads & Allocation</h2>
@@ -265,22 +282,14 @@ export default function DashboardPage() {
             </div>
             <Link
               to="/reports"
-              className="rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#3E38F5] transition hover:bg-[#E0E7FF]"
+              className="shrink-0 rounded-full border border-[#DCE3FF] bg-[#EEF2FF] px-3 py-1 text-xs font-semibold text-[#3E38F5] transition hover:bg-[#E0E7FF]"
             >
               Full Report →
             </Link>
           </div>
-          <PacketUploadsChart packets={packets} />
-        </div>
-
-        <div className="dvs-card rounded-[24px] border border-[#EAECEF] bg-white p-6 lg:col-span-5">
-          <div className="mb-4">
-            <h2 className="text-base font-bold text-[#12131A]">Overall Valuation Progress</h2>
-            <p className="text-xs text-[#646A7B]">
-              Evaluation lifecycle breakdown across uploaded answer scripts
-            </p>
+          <div className="flex-1">
+            <PacketUploadsChart packets={packets} />
           </div>
-          <ValuationProgressDonut summary={summary} />
         </div>
       </div>
 

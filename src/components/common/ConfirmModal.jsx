@@ -10,12 +10,15 @@ export default function ConfirmModal({
   cancelLabel = 'Cancel',
   danger = false,
   warning = false,
+  success = false,
   loading = false,
 }) {
   const confirmVariant = danger
     ? 'dvs-btn-delete'
     : warning
     ? 'dvs-btn-warning'
+    : success
+    ? 'dvs-btn-success'
     : 'dvs-btn-primary';
 
   return (

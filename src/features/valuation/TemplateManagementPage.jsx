@@ -6,6 +6,7 @@ import {
   listQuestionTemplates,
   updateQuestionTemplate,
 } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -303,12 +304,14 @@ export default function TemplateManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={EyeIcon}
+            label="View template details"
+            variant="view"
             onClick={() =>
               setViewRecord({
                 title: r.template_name,
@@ -334,27 +337,19 @@ export default function TemplateManagementPage() {
                 ],
               })
             }
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={PencilIcon}
+            label="Edit template"
+            variant="edit"
             onClick={() => openEditTemplate(r)}
-            className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <PencilIcon className="h-3.5 w-3.5" />
-            Edit
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={TrashIcon}
+            label="Delete template"
+            variant="delete"
             onClick={() => setDeleteConfirm(r)}
-            className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <TrashIcon className="h-3.5 w-3.5" />
-            Delete
-          </button>
+          />
         </div>
       ),
     },

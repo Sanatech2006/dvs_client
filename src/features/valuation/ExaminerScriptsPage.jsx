@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { extractApiError } from '../../api/client';
 import { listExaminerScripts } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import DataTable from '../../components/common/DataTable';
-import { EyeIcon, DocumentTextIcon, SearchIcon } from '../../components/common/Icons';
+import { ClipboardCheckIcon, EyeIcon, DocumentTextIcon, SearchIcon } from '../../components/common/Icons';
 import PageHeader from '../../components/common/PageHeader';
 import StatusBadge from '../../components/common/StatusBadge';
 import { useToast } from '../../context/ToastContext';
@@ -134,26 +135,23 @@ export default function ExaminerScriptsPage() {
     },
     {
       key: 'actions',
-      label: 'Action',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      label: 'Actions',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={EyeIcon}
+            label="View Answer Script PDF"
+            variant="view"
             onClick={() => openEvaluationInNewTab(r)}
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View PDF
-          </button>
-          <button
-            type="button"
+          />
+          <ActionIconButton
+            icon={ClipboardCheckIcon}
+            label={r.evaluation_status === 'SUBMITTED' ? 'View Marks' : 'Evaluate Script'}
+            variant="primary"
             onClick={() => openEvaluationInNewTab(r)}
-            className="dvs-btn-primary rounded-full px-3.5 py-1.5 text-xs font-semibold"
-          >
-            {r.evaluation_status === 'SUBMITTED' ? 'View Marks' : 'Evaluate Script'}
-          </button>
+          />
         </div>
       ),
     },

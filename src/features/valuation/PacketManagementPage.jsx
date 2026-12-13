@@ -11,6 +11,7 @@ import {
   previewPacketExcel,
   updatePacket,
 } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -263,17 +264,19 @@ export default function PacketManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => {
         const uploaded = Number(r.uploaded_count ?? 0);
         const pending = Number(
           r.remaining_count ?? Math.max(0, (r.number_of_answer_scripts ?? 0) - uploaded)
         );
         return (
-          <div className="inline-flex items-center gap-1.5">
-            <button
-              type="button"
+          <div className="inline-flex items-center justify-center gap-1">
+            <ActionIconButton
+              icon={EyeIcon}
+              label="View packet details"
+              variant="view"
               onClick={() =>
                 setViewRecord({
                   title: r.packet_number,
@@ -293,27 +296,19 @@ export default function PacketManagementPage() {
                   ],
                 })
               }
-              className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-            >
-              <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-              View
-            </button>
-            <button
-              type="button"
+            />
+            <ActionIconButton
+              icon={PencilIcon}
+              label="Edit packet"
+              variant="edit"
               onClick={() => openEditPacket(r)}
-              className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-            >
-              <PencilIcon className="h-3.5 w-3.5" />
-              Edit
-            </button>
-            <button
-              type="button"
+            />
+            <ActionIconButton
+              icon={TrashIcon}
+              label="Delete packet"
+              variant="delete"
               onClick={() => setDeleteConfirm(r)}
-              className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-            >
-              <TrashIcon className="h-3.5 w-3.5" />
-              Delete
-            </button>
+            />
           </div>
         );
       },

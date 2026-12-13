@@ -238,4 +238,24 @@
     opacity: 0.45;
     cursor: not-allowed;
   }
+
+  .dvs-btn-success {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  }
+  .dvs-btn-success:not(:disabled):hover {
+    background-color: #059669;
+    border-color: #047857;
+    color: #ffffff;
+  }
+  .dvs-btn-success:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+  }
+  .dvs-btn-success:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
 }

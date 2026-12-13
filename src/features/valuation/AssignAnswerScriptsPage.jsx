@@ -8,6 +8,7 @@ import {
   openAnswerScriptPdfInNewTab,
   unassignScript,
 } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -15,6 +16,7 @@ import {
   ClipboardCheckIcon,
   EyeIcon,
   SearchIcon,
+  UserMinusIcon,
 } from '../../components/common/Icons';
 import PageHeader from '../../components/common/PageHeader';
 import SearchableSelect from '../../components/common/SearchableSelect';
@@ -54,7 +56,7 @@ export default function AssignAnswerScriptsPage() {
 
   const loadStaffOptions = useCallback(async () => {
     try {
-      const data = await listStaff({ all: 'true' });
+      const data = await listStaff({ all: 'true', is_active: 'true' });
       setStaffList(data?.results || []);
     } catch (err) {
       toast.error(extractApiError(err, 'Failed to load Staff Master list.'));
@@ -277,12 +279,14 @@ export default function AssignAnswerScriptsPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={EyeIcon}
+            label="View Answer Script PDF"
+            variant="view"
             onClick={async () => {
               try {
                 await openAnswerScriptPdfInNewTab(
@@ -293,24 +297,19 @@ export default function AssignAnswerScriptsPage() {
                 toast.error(extractApiError(err, 'Unable to open answer script PDF in a new tab.'));
               }
             }}
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View PDF
-          </button>
+          />
           {r.is_assigned && r.evaluation_status !== 'SUBMITTED' && (
-            <button
-              type="button"
+            <ActionIconButton
+              icon={UserMinusIcon}
+              label="Unassign script"
+              variant="warning"
               onClick={() =>
                 setUnassignTarget({
                   assignmentId: r.active_assignment.id,
                   registerNumber: r.register_number,
                 })
               }
-              className="dvs-btn-warning rounded-full px-3 py-1 text-xs font-medium"
-            >
-              Unassign
-            </button>
+            />
           )}
         </div>
       ),
@@ -364,23 +363,24 @@ export default function AssignAnswerScriptsPage() {
     },
     {
       key: 'actions',
-      label: 'Action',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right',
+      label: 'Actions',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) =>
         r.is_active && r.evaluation_status !== 'SUBMITTED' ? (
-          <button
-            type="button"
-            onClick={() =>
-              setUnassignTarget({
-                assignmentId: r.id,
-                registerNumber: r.register_number,
-              })
-            }
-            className="dvs-btn-warning rounded-full px-3 py-1 text-xs font-medium"
-          >
-            Unassign
-          </button>
+          <div className="inline-flex items-center justify-center">
+            <ActionIconButton
+              icon={UserMinusIcon}
+              label="Unassign script"
+              variant="warning"
+              onClick={() =>
+                setUnassignTarget({
+                  assignmentId: r.id,
+                  registerNumber: r.register_number,
+                })
+              }
+            />
+          </div>
         ) : (
           <span className="text-xs text-[#9298AA]">—</span>
         ),

@@ -16,6 +16,7 @@ import {
 } from '../../api/academics';
 import { extractApiError, extractFieldErrors } from '../../api/client';
 import { listQuestionTemplates } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -365,33 +366,27 @@ export default function CourseManagementPage() {
   const uniqueDepts = Array.from(new Set(allCourses.map((c) => c.department_code))).sort();
 
   const renderRowActions = (onView, onEdit, onDelete) => (
-    <div className="inline-flex items-center gap-1.5">
+    <div className="inline-flex items-center justify-center gap-1">
       {onView && (
-        <button
-          type="button"
+        <ActionIconButton
+          icon={EyeIcon}
+          label="View details"
+          variant="view"
           onClick={onView}
-          className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-        >
-          <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-          View
-        </button>
+        />
       )}
-      <button
-        type="button"
+      <ActionIconButton
+        icon={PencilIcon}
+        label="Edit"
+        variant="edit"
         onClick={onEdit}
-        className="dvs-btn-edit inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-      >
-        <PencilIcon className="h-3.5 w-3.5" />
-        Edit
-      </button>
-      <button
-        type="button"
+      />
+      <ActionIconButton
+        icon={TrashIcon}
+        label="Delete"
+        variant="delete"
         onClick={onDelete}
-        className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-      >
-        <TrashIcon className="h-3.5 w-3.5" />
-        Delete
-      </button>
+      />
     </div>
   );
 
@@ -440,8 +435,8 @@ export default function CourseManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) =>
         renderRowActions(
           () =>
@@ -491,8 +486,8 @@ export default function CourseManagementPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) =>
         renderRowActions(
           null,

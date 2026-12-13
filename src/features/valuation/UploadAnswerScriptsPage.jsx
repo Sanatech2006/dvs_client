@@ -10,6 +10,7 @@ import {
   previewAnswerScripts,
   uploadAnswerScripts,
 } from '../../api/valuation';
+import ActionIconButton from '../../components/common/ActionIconButton';
 import AlertBanner from '../../components/common/AlertBanner';
 import ConfirmModal from '../../components/common/ConfirmModal';
 import DataTable from '../../components/common/DataTable';
@@ -332,12 +333,14 @@ export default function UploadAnswerScriptsPage() {
     {
       key: 'actions',
       label: 'Actions',
-      headerClassName: 'text-right',
-      cellClassName: 'text-right whitespace-nowrap',
+      headerClassName: 'text-center',
+      cellClassName: 'text-center whitespace-nowrap',
       render: (r) => (
-        <div className="inline-flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="inline-flex items-center justify-center gap-1">
+          <ActionIconButton
+            icon={EyeIcon}
+            label="View Answer Script PDF"
+            variant="view"
             onClick={async () => {
               try {
                 await openAnswerScriptPdfInNewTab(
@@ -348,20 +351,14 @@ export default function UploadAnswerScriptsPage() {
                 toast.error(extractApiError(err, 'Unable to open answer script PDF in a new tab.'));
               }
             }}
-            className="dvs-btn-secondary inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-          >
-            <EyeIcon className="h-3.5 w-3.5 text-[#3E38F5]" />
-            View PDF
-          </button>
+          />
           {!r.is_assigned && r.evaluation_status !== 'SUBMITTED' && (
-            <button
-              type="button"
+            <ActionIconButton
+              icon={TrashIcon}
+              label="Delete answer script"
+              variant="delete"
               onClick={() => setDeleteTarget(r)}
-              className="dvs-btn-delete inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium"
-            >
-              <TrashIcon className="h-3.5 w-3.5" />
-              Delete
-            </button>
+            />
           )}
         </div>
       ),
